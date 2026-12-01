@@ -5,26 +5,26 @@ import * as THREE from 'three';
 import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
 import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
 import CargadorModelo from '@/components/CargadorModelo';
+import { MODELO, type AjustesModelo } from '@/lib/modelo';
 import { cn } from '@/lib/utils';
 
 // Escena de vóxeles: cámara ortográfica, entrada dando vueltas cuando el modelo ya está cargado
-// y luego giro lento. Se puede girar con el ratón; sin zoom.
-const INICIO = new THREE.Vector3(20 * Math.sin(0.2 * Math.PI), 10, 20 * Math.cos(0.2 * Math.PI));
-const ELEVACION = Math.atan2(INICIO.y, Math.hypot(INICIO.x, INICIO.z));
-
-// Entrada: vueltas y duración. Acaba a la velocidad del giro lento, sin tirón al enlazar.
-const VUELTAS_ENTRADA = 1.25;
-const DURACION_ENTRADA = 2.4; // s
-const GIRO_LENTO = 1.6; // autoRotateSpeed de OrbitControls (1 = una vuelta por minuto)
-const OMEGA = ((2 * Math.PI) / 60) * GIRO_LENTO; // rad/s
+// y luego giro lento. Se puede girar con el ratón; sin zoom. Valores en lib/modelo.ts.
+const DISTANCIA = 22.4;
+const rad = (g: number) => (g * Math.PI) / 180;
 const easeOutCubic = (x: number) => 1 - Math.pow(1 - x, 3);
-const anguloEntrada = (t: number) =>
-  OMEGA * t + (VUELTAS_ENTRADA * 2 * Math.PI - OMEGA * DURACION_ENTRADA) * easeOutCubic(Math.min(t / DURACION_ENTRADA, 1));
 
 // Fotogramas por segundo como máximo: el giro lento no necesita más y así no se come la GPU
 // (con un vídeo abierto en otra ventana, la GPU es la misma).
 const FPS_ENTRADA = 60;
 const FPS_GIRO = 30;
+
+declare global {
+  interface Window {
+    /** Solo en desarrollo, para el panel de ajuste */
+    __kyuModelo?: { valores: AjustesModelo; aplicar: (v: Partial<AjustesModelo>) => void; repetir: () => void };
+  }
+}
 
 export default function VoxelViewer({ url, label }: { url: string; label: string }) {
   const caja = useRef<HTMLDivElement>(null);
@@ -34,6 +34,11 @@ export default function VoxelViewer({ url, label }: { url: string; label: string
     const el = caja.current;
     if (!el) return;
     const quieto = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const v: AjustesModelo = { ...MODELO };
+    const omega = () => ((2 * Math.PI) / 60) * v.giroLento; // rad/s
+    // acaba a la velocidad del giro lento, sin tirón al enlazar
+    const anguloEntrada = (t: number) =>
+      omega() * t + (v.vueltas * 2 * Math.PI - omega() * v.duracion) * easeOutCubic(Math.min(t / v.duracion, 1));
 
     const renderer = new THREE.WebGLRenderer({ alpha: true, antialias: true, powerPreference: 'low-power' });
     renderer.setPixelRatio(Math.min(window.devicePixelRatio, 1.5));
@@ -46,8 +51,12 @@ export default function VoxelViewer({ url, label }: { url: string; label: string
 
     const escena = new THREE.Scene();
     const camara = new THREE.OrthographicCamera(-1, 1, 1, -1, 0.01, 500);
-    camara.position.copy(INICIO);
-    camara.lookAt(0, 0, 0);
+    const situar = (azimut: number) => {
+      const e = rad(v.elevacion);
+      camara.position.set(DISTANCIA * Math.cos(e) * Math.sin(azimut), DISTANCIA * Math.sin(e), DISTANCIA * Math.cos(e) * Math.cos(azimut));
+      camara.lookAt(0, 0, 0);
+    };
+    situar(rad(v.azimut));
     escena.add(new THREE.AmbientLight(0xffffff, 1.55));
     const sol = new THREE.DirectionalLight(0xffffff, 1.5);
     sol.position.set(5, 12, 7);
@@ -59,7 +68,7 @@ export default function VoxelViewer({ url, label }: { url: string; label: string
     controles.enablePan = false;
     controles.enableZoom = false;
     controles.autoRotate = !quieto;
-    controles.autoRotateSpeed = GIRO_LENTO;
+    controles.autoRotateSpeed = v.giroLento;
 
     let listo = false;
     const dibujar = () => { if (listo) renderer.render(escena, camara); };
@@ -73,8 +82,11 @@ export default function VoxelViewer({ url, label }: { url: string; label: string
       if (!w || !h) return;
       renderer.setSize(w, h);
       const aspecto = w / h;
-      const s = Math.max((radio * 1.04) / aspecto, (semialto * Math.cos(ELEVACION) + radio * Math.sin(ELEVACION)) * 1.04);
+      const e = rad(v.elevacion);
+      const s = Math.max((radio * 1.04) / aspecto, (semialto * Math.cos(e) + radio * Math.sin(e)) * 1.04) / v.escala;
       Object.assign(camara, { left: -s * aspecto, right: s * aspecto, top: s, bottom: -s });
+      // se baja el lienzo entero y no el encuadre: así no se corta por el borde del recuadro
+      renderer.domElement.style.transform = v.bajar ? `translateY(${v.bajar * 100}%)` : '';
       camara.updateProjectionMatrix();
       dibujar();
     };
@@ -88,19 +100,14 @@ export default function VoxelViewer({ url, label }: { url: string; label: string
     const fotograma = (ahora: number) => {
       if (inicioEntrada < 0) { inicioEntrada = ahora; anterior = ahora; }
       const t = (ahora - inicioEntrada) / 1000;
-      const enEntrada = !quieto && t < DURACION_ENTRADA;
+      const enEntrada = !quieto && t < v.duracion;
       const fps = enEntrada || arrastrando ? FPS_ENTRADA : FPS_GIRO;
       // margen de 1 ms para no saltarse fotogramas por redondeo del vsync
       if (ahora - anterior < 1000 / fps - 1 && ahora !== inicioEntrada) return;
       const dt = Math.min((ahora - anterior) / 1000, 0.1);
       anterior = ahora;
-      if (enEntrada) {
-        const a = -anguloEntrada(t);
-        camara.position.set(INICIO.x * Math.cos(a) + INICIO.z * Math.sin(a), INICIO.y, INICIO.z * Math.cos(a) - INICIO.x * Math.sin(a));
-        camara.lookAt(0, 0, 0);
-      } else {
-        controles.update(dt);
-      }
+      if (enEntrada) situar(rad(v.azimut) - anguloEntrada(t));
+      else controles.update(dt);
       dibujar();
     };
 
@@ -122,6 +129,20 @@ export default function VoxelViewer({ url, label }: { url: string; label: string
     controles.addEventListener('start', alEmpezar);
     controles.addEventListener('end', alAcabar);
     if (quieto) controles.addEventListener('change', dibujar);
+
+    if (process.env.NODE_ENV === 'development') {
+      window.__kyuModelo = {
+        valores: v,
+        aplicar: (n) => {
+          Object.assign(v, n);
+          controles.autoRotateSpeed = v.giroLento;
+          // en el giro lento se mantiene hacia dónde mira; si cambia el azimut, se va a él
+          situar('azimut' in n ? rad(v.azimut) : Math.atan2(camara.position.x, camara.position.z));
+          encuadrar();
+        },
+        repetir: () => { inicioEntrada = -1; situar(rad(v.azimut)); },
+      };
+    }
 
     const desechables: { dispose: () => void }[] = [];
     let vivo = true;
@@ -163,6 +184,7 @@ export default function VoxelViewer({ url, label }: { url: string; label: string
 
     return () => {
       vivo = false;
+      if (process.env.NODE_ENV === 'development') delete window.__kyuModelo;
       renderer.setAnimationLoop(null);
       observador.disconnect();
       vista.disconnect();
