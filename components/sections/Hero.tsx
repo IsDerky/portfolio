@@ -1,16 +1,31 @@
 'use client';
 
 import dynamic from "next/dynamic";
+import { useSyncExternalStore } from "react";
 import { reenieBeanie, poppins, permanentMarker } from "@/lib/fonts";
 import TextType from "@/components/TextType";
 import RotatingText from "@/components/RotatingText";
 import Section from "@/components/layout/Section";
+import CargadorModelo from "@/components/CargadorModelo";
 
 // Kyu, la mascota, con su homelab (vóxeles). Solo en el cliente: usa WebGL.
+// El spinner sale ya mientras baja three.js, no solo mientras baja el modelo.
 const VoxelViewer = dynamic(() => import("@/components/VoxelViewer"), {
   ssr: false,
-  loading: () => null,
+  loading: () => <div className="relative w-full h-full"><CargadorModelo /></div>,
 });
+
+// Panel para afinar el modelo (/?ajustar). En producción ni se incluye.
+const AjustesModelo = process.env.NODE_ENV === 'development'
+  ? dynamic(() => import("@/components/AjustesModelo"), { ssr: false })
+  : () => null;
+
+const sinCambios = () => () => {};
+const useAjustar = () => useSyncExternalStore(
+  sinCambios,
+  () => process.env.NODE_ENV === 'development' && new URLSearchParams(location.search).has('ajustar'),
+  () => false,
+);
 
 const ResponsiveShape = ({ className = "" }) => (
   <div className={className}>
@@ -45,8 +60,10 @@ const ResponsiveShape = ({ className = "" }) => (
 );
 
 const Hero = () => {
+  const ajustar = useAjustar();
   return (
     <Section className="pt-20 pb-8 md:pt-24">
+      {ajustar && <AjustesModelo />}
       {/* La letra va en cqw (ancho de la tarjeta, no de la ventana): así crece a la vez que la tarjeta y sin saltos */}
       <div className="relative @container">
           <ResponsiveShape />

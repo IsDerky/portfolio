@@ -191,13 +191,18 @@ const Particles: React.FC<ParticlesProps> = ({
 
     const particles = new Mesh(gl, { mode: gl.POINTS, geometry, program });
 
-    let animationFrameId: number;
+    let animationFrameId = 0;
     let lastTime = performance.now();
     let elapsed = 0;
+    // Las partículas van muy despacio: con 30 fps basta y la GPU queda libre para lo demás
+    // (un vídeo en otra ventana se paraba a cargar con la web abierta).
+    // en desarrollo, /?fps=0 quita el límite para comparar
+    const MIN_MS = process.env.NODE_ENV === 'development' && new URLSearchParams(location.search).get('fps') === '0' ? 0 : 1000 / 30 - 1;
 
     const update = (t: number) => {
       animationFrameId = requestAnimationFrame(update);
-      const delta = t - lastTime;
+      if (t - lastTime < MIN_MS) return;
+      const delta = Math.min(t - lastTime, 100);
       lastTime = t;
       elapsed += delta * speed;
 
@@ -220,17 +225,35 @@ const Particles: React.FC<ParticlesProps> = ({
       renderer.render({ scene: particles, camera });
     };
 
-    animationFrameId = requestAnimationFrame(update);
+    // Solo se anima en pantalla y con la pestaña visible
+    let enPantalla = true;
+    const ajustarBucle = () => {
+      const debe = enPantalla && document.visibilityState === 'visible';
+      if (debe && !animationFrameId) {
+        lastTime = performance.now();
+        animationFrameId = requestAnimationFrame(update);
+      } else if (!debe && animationFrameId) {
+        cancelAnimationFrame(animationFrameId);
+        animationFrameId = 0;
+      }
+    };
+    const vista = new IntersectionObserver(([e]) => { enPantalla = e.isIntersecting; ajustarBucle(); });
+    vista.observe(container);
+    document.addEventListener('visibilitychange', ajustarBucle);
+    ajustarBucle();
 
     return () => {
       window.removeEventListener('resize', resize);
       if (moveParticlesOnHover) {
         container.removeEventListener('mousemove', handleMouseMove);
       }
+      vista.disconnect();
+      document.removeEventListener('visibilitychange', ajustarBucle);
       cancelAnimationFrame(animationFrameId);
       if (container.contains(gl.canvas)) {
         container.removeChild(gl.canvas);
       }
+      gl.getExtension('WEBGL_lose_context')?.loseContext();
     };
   }, [
     particleCount,
@@ -245,7 +268,7 @@ const Particles: React.FC<ParticlesProps> = ({
     disableRotation
   ]);
 
-  return <div ref={containerRef} className={`particles-container ${className}`} />;
+  return <div ref={containerRef} className={`particles-container ${className ?? ''}`} />;
 };
 
 export default Particles;
