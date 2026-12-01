@@ -50,42 +50,21 @@ const ICONO_DIBUJO = cn(ICONO, 'hidden [@media(hover:hover)]:block group-hover:o
 // Son dos copias encima: la normal se apaga y la de color se enciende, porque el trazo no se puede
 // animar de un color a un degradado.
 type PintaIcono = (p: { className: string; color?: string }) => ReactNode;
-const IconoColor = ({ icono, degradado, enColor }: { icono: PintaIcono; degradado?: string; enColor?: PintaIcono }) => {
-  const encendido = 'absolute inset-0 opacity-0 transition-opacity duration-500 group-hover:opacity-100';
-  return (
-    <span className="absolute top-3 right-3 block size-[18px] -rotate-12 transition-transform duration-500 ease-out group-hover:rotate-12 group-hover:scale-110">
-      {icono({ className: 'absolute inset-0 text-fg-primary/40 transition-opacity duration-500 group-hover:opacity-0' })}
-      {enColor ? enColor({ className: cn(encendido, 'text-fg-primary/90') }) : icono({ className: encendido, color: `url(#${degradado})` })}
-    </span>
-  );
-};
-
-// Balón con los paños rellenos: el pentágono del centro en grana y los cinco de alrededor en blau.
-// Mismos vértices que el soccerBall de @lucide/lab; las costuras van encima en claro.
-const BLAU = '#004D98';
-const GRANA = '#A50044';
-const PENTAGONO: [number, number][] = [[11.9, 6.7], [16.9, 10.4], [15, 16.3], [8.8, 16.3], [6.9, 10.3]];
-const BORDE: [number, number][] = [[11.9, 2], [21.4, 8.8], [17.9, 20], [6, 20], [2.6, 8.7]];
-const p = ([x, y]: [number, number]) => `${x} ${y}`;
-const PANOS = PENTAGONO.map((v, i) => {
-  const j = (i + 1) % 5;
-  return `M${p(v)} L${p(BORDE[i])} A10 10 0 0 1 ${p(BORDE[j])} L${p(PENTAGONO[j])} Z`;
-});
-const BalonBarca = ({ className }: { className: string }) => (
-  <svg viewBox="0 0 24 24" width={18} height={18} className={className} aria-hidden="true">
-    {PANOS.map((d) => <path key={d} d={d} fill={BLAU} />)}
-    <path d={`M${PENTAGONO.map(p).join(' L')} Z`} fill={GRANA} />
-    <g fill="none" stroke="currentColor" strokeWidth={1.5} strokeLinecap="round" strokeLinejoin="round">
-      {soccerBall.map(([tag, attrs]) => tag === 'circle'
-        ? <circle key={attrs.key} cx={attrs.cx} cy={attrs.cy} r={attrs.r} />
-        : <path key={attrs.key} d={attrs.d} />)}
-    </g>
-  </svg>
+const IconoColor = ({ icono, degradado }: { icono: PintaIcono; degradado: string }) => (
+  <span className="absolute top-3 right-3 block size-[18px] -rotate-12 transition-transform duration-500 ease-out group-hover:rotate-12 group-hover:scale-110">
+    {icono({ className: 'absolute inset-0 text-fg-primary/40 transition-opacity duration-500 group-hover:opacity-0' })}
+    {icono({ className: 'absolute inset-0 opacity-0 transition-opacity duration-500 group-hover:opacity-100', color: `url(#${degradado})` })}
+  </span>
 );
 
 const Degradados = () => (
   <svg width="0" height="0" className="absolute" aria-hidden="true" focusable="false">
     <defs>
+      {/* Barça: blau a grana en diagonal, en tonos vivos (los oficiales se pierden sobre el fondo oscuro) */}
+      <linearGradient id="hobby-barca" gradientUnits="userSpaceOnUse" x1="2" y1="4" x2="22" y2="20">
+        <stop offset="0" stopColor="#2F7BE0" />
+        <stop offset="1" stopColor="#E0306E" />
+      </linearGradient>
       {/* GTA VI: rosa a azul, en diagonal */}
       <linearGradient id="hobby-gta" gradientUnits="userSpaceOnUse" x1="2" y1="4" x2="22" y2="20">
         <stop offset="0" stopColor="#FF4FA0" />
@@ -162,7 +141,7 @@ export default function HobbyGrid() {
 
       <Tarjeta
         nombre={t('football')}
-        icono={<IconoColor icono={(p) => <Icon iconNode={soccerBall} size={18} {...p} />} enColor={BalonBarca} />}
+        icono={<IconoColor degradado="hobby-barca" icono={(p) => <Icon iconNode={soccerBall} size={18} {...p} />} />}
       >
         {EQUIPO}
       </Tarjeta>
