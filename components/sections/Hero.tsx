@@ -6,13 +6,10 @@ import TextType from "@/components/TextType";
 import RotatingText from "@/components/RotatingText";
 import Section from "@/components/layout/Section";
 
-const ModelViewer = dynamic(() => import("@/components/ModelViewer"), {
+// Kyu, la mascota, con su homelab (vóxeles). Solo en el cliente: usa WebGL.
+const VoxelViewer = dynamic(() => import("@/components/VoxelViewer"), {
   ssr: false,
-  loading: () => (
-    <div className="w-full h-full flex items-center justify-center">
-      <div className="animate-spin rounded-full h-10 w-10 md:h-12 md:w-12 border-2 border-transparent border-t-fg-subtle border-r-fg-subtle" style={{ animationDuration: '0.6s' }}></div>
-    </div>
-  ),
+  loading: () => null,
 });
 
 const ResponsiveShape = ({ className = "" }) => (
@@ -71,17 +68,8 @@ const Hero = () => {
             </div>
           </div>
 
-          <div className="absolute top-[-8%] md:top-[-5%] right-[5%] md:right-[3%] w-[30%] md:w-[35%] h-[45%] md:h-[50%] min-w-[80px] md:min-w-[120px] min-h-[80px] md:min-h-[120px]">
-              <ModelViewer
-                url="/models/shinchan.glb"
-                width="100%"
-                height="100%"
-                defaultZoom={2.3}
-                minZoomDistance={1}
-                maxZoomDistance={6}
-                autoRotate={true}
-                autoRotateSpeed={0.8}
-              />
+          <div className="absolute top-[-6%] md:top-[-16%] right-[2%] md:right-[1%] w-[44%] md:w-[42%] h-[52%] md:h-[66%]">
+            <VoxelViewer url="/models/kyu.glb" label="Kyu, un zorro de vóxeles, con su portátil junto a un rack de servidores" />
           </div>
 
           <div className="absolute bottom-[18%] md:bottom-[15%] left-[5%] md:left-[3%] transform translate-y-1/2">
