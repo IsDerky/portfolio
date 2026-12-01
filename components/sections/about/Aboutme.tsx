@@ -1,7 +1,7 @@
 'use client';
 
 import { useState } from "react";
-import { motion, AnimatePresence } from "framer-motion";
+import { motion } from "framer-motion";
 import {
   ExternalLink,
   Code2,
@@ -15,7 +15,7 @@ import { FadeInElement } from "@/components/animations/ContentAnimation";
 import SpotifyWidget from "@/components/SpotifyWidget";
 import { useTranslations } from 'next-intl';
 
-const featuredProjectBase = getProjectById('homelab')!;
+const featuredProjectBase = getProjectById('kyu-terminal')!;
 
 type ProjectTranslation = {
   description?: string;
@@ -29,9 +29,9 @@ const Aboutme = () => {
   const t = useTranslations('aboutMe');
   const tProjects = useTranslations('projects');
 
-  const projectTp = tProjects.raw('homelab') as ProjectTranslation;
+  const projectTp = tProjects.raw('kyu-terminal') as ProjectTranslation;
   const featuredProject = { ...featuredProjectBase, ...projectTp };
-  const featuredUrl = featuredProject.liveUrl ?? featuredProject.githubUrl;
+  const featuredUrl = featuredProject.githubUrl ?? featuredProject.liveUrl;
 
   const masterTechnologies = [
     "Linux", "Docker", "Ansible", "Terraform", "Rust", "Jenkins",
@@ -39,10 +39,12 @@ const Aboutme = () => {
     "TypeScript", "PostgreSQL", "MariaDB", "SQLite", "Git"
   ];
 
+  // Líneas de código, sin blancos, de todos mis repos: 152.199 el 1-12-2026.
+  // Fuera: lockfiles, código generado, shadcn, ficheros repetidos y los temas con base ajena.
   const smallProjects = [
     {
       stats: [
-        { label: t('linesOfCode'), value: "100K+", icon: "code" },
+        { label: t('linesOfCode'), value: "150K+", icon: "code" },
         { label: t('coffeeCups'), value: "∞", icon: "coffee" }
       ],
       type: "dual-stat"
@@ -289,17 +291,15 @@ const Aboutme = () => {
               className={`absolute bottom-0 left-0 right-0 ${expandedSection === 'featured' ? 'z-50' : 'z-10'}`}
               onHoverStart={() => setExpandedSection('featured')}
               onHoverEnd={() => setExpandedSection(null)}
-              layout
             >
+              {/* Los detalles están siempre montados: la altura 'auto' se mide bien y solo hay que descubrirlos */}
               <motion.div
-                className="bg-surface-2 rounded-xl border border-fg-primary/10 transition-all duration-300 cursor-pointer group overflow-hidden"
-                whileHover={{ scale: 1.01 }}
-                animate={{
-                  height: expandedSection === 'featured' ? '262px' : '125px',
-                }}
-                transition={{ duration: 0.4, ease: "easeInOut" }}
+                className="bg-surface-2 rounded-xl border border-fg-primary/10 hover:border-fg-primary/20 transition-colors duration-300 group overflow-hidden"
+                initial={false}
+                animate={{ height: expandedSection === 'featured' ? 'auto' : 125 }}
+                transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
               >
-                <div className="p-4 h-full flex flex-col">
+                <div className="p-4 min-h-[263px]">
                   <div className="flex justify-between items-start mb-1">
                     <div>
                       <div className={`${poppins.className} text-xs text-fg-muted mb-0.5`}>{t("featuredProject")}</div>
@@ -325,36 +325,34 @@ const Aboutme = () => {
                     </motion.a>
                   </div>
 
-                  <p className={`${poppins.className} text-fg-secondary text-xs leading-relaxed mb-auto`}>
+                  <p className={`${poppins.className} text-fg-secondary text-xs leading-relaxed`}>
                     {featuredProject.longDescription}
                   </p>
 
-                  <AnimatePresence>
-                    {expandedSection === 'featured' && featuredProject.details && (
-                      <motion.div
-                        initial={{ opacity: 0, height: 0 }}
-                        animate={{ opacity: 1, height: 'auto' }}
-                        exit={{ opacity: 0, height: 0 }}
-                        transition={{
-                          duration: 0.4,
-                          ease: "easeInOut",
-                          opacity: { duration: 0.3 }
-                        }}
-                        className="overflow-hidden"
-                      >
-                        <div className="space-y-2.5 pt-2">
-                          {featuredProject.details.map((detail) => (
-                            <div key={detail.title}>
-                              <h5 className={`${poppins.className} text-xs font-semibold text-fg-primary mb-1`}>{detail.title}</h5>
-                              <p className={`${poppins.className} text-xs text-fg-muted leading-snug`}>
-                                {detail.text}
-                              </p>
-                            </div>
-                          ))}
-                        </div>
-                      </motion.div>
-                    )}
-                  </AnimatePresence>
+                  {featuredProject.details && (
+                    <motion.div
+                      className="mt-3 pt-3 border-t border-fg-primary/10 space-y-2.5"
+                      initial="oculto"
+                      animate={expandedSection === 'featured' ? 'visible' : 'oculto'}
+                      variants={{
+                        oculto: { opacity: 0, transition: { duration: 0.15 } },
+                        visible: { opacity: 1, transition: { duration: 0.2, delayChildren: 0.12, staggerChildren: 0.09 } },
+                      }}
+                    >
+                      {featuredProject.details.map((detail) => (
+                        <motion.div
+                          key={detail.title}
+                          variants={{ oculto: { opacity: 0, y: 10 }, visible: { opacity: 1, y: 0 } }}
+                          transition={{ duration: 0.35, ease: 'easeOut' }}
+                        >
+                          <h5 className={`${poppins.className} text-xs font-semibold text-fg-primary mb-1`}>{detail.title}</h5>
+                          <p className={`${poppins.className} text-xs text-fg-muted leading-snug`}>
+                            {detail.text}
+                          </p>
+                        </motion.div>
+                      ))}
+                    </motion.div>
+                  )}
                 </div>
               </motion.div>
             </motion.div>

@@ -1,4 +1,4 @@
-import { H2, P, Pre, Caja, Lista, Tabla, type Contenido } from '@/components/blog/Prosa';
+import { H2, P, Pre, Caja, Lista, Tabla, Ent, type Contenido } from '@/components/blog/Prosa';
 
 const disposicion = `U1      Patch panel
 U2      Switch
@@ -25,7 +25,7 @@ export const es: Contenido = {
       <H2 id="por-que">Por qué un rack</H2>
       <Lista>
         <li><strong>Separar lo que no debería ir junto.</strong> Las webs y los servicios pequeños en una máquina, lo que necesita CPU en otra y los datos en un NAS.</li>
-        <li><strong>Que un fallo no se lleve todo.</strong> El módulo de RAM defectuoso de la otra entrada afectaba a la vez a las copias, las webs y todo lo demás.</li>
+        <li><strong>Que un fallo no se lleve todo.</strong> El módulo de RAM defectuoso de <Ent slug="ram-defectuosa">la otra entrada</Ent> afectaba a la vez a las copias, las webs y todo lo demás.</li>
         <li><strong>Orden.</strong> Cables, red y alimentación en un sitio, y no cuatro cajas por el suelo.</li>
       </Lista>
 
@@ -85,7 +85,7 @@ export const en: Contenido = {
       <H2 id="por-que">Why a rack</H2>
       <Lista>
         <li><strong>Separate what shouldn’t live together.</strong> Websites and small services on one machine, CPU-hungry work on another and data on a NAS.</li>
-        <li><strong>So one failure doesn’t take everything.</strong> The faulty RAM module from the other post hit backups, websites and everything else at once.</li>
+        <li><strong>So one failure doesn’t take everything.</strong> The faulty RAM module from <Ent slug="ram-defectuosa">the other post</Ent> hit backups, websites and everything else at once.</li>
         <li><strong>Tidiness.</strong> Cables, network and power in one place, not four boxes on the floor.</li>
       </Lista>
 

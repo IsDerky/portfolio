@@ -1,5 +1,7 @@
 import React from 'react';
+import Link from 'next/link';
 import { poppins } from '@/lib/fonts';
+import { buscar } from '@/lib/blog';
 import { AlertTriangle, CheckCircle2, Info } from 'lucide-react';
 
 // Piezas para escribir las entradas del blog sin repetir clases
@@ -88,6 +90,20 @@ export const Figura = ({ pie, children }: { pie: string; children: React.ReactNo
     <figcaption className={`${poppins.className} text-sm text-fg-muted mt-2 text-center`}>{pie}</figcaption>
   </figure>
 );
+
+const ENLACE = 'text-fg-primary underline underline-offset-4 decoration-fg-primary/30 hover:decoration-fg-primary transition-colors';
+
+// Enlace: interno (empieza por /) con Link; externo en pestaña nueva
+export const A = ({ href, children }: { href: string; children: React.ReactNode }) =>
+  href.startsWith('/') ? (
+    <Link href={href} className={ENLACE}>{children}</Link>
+  ) : (
+    <a href={href} target="_blank" rel="noopener noreferrer" className={ENLACE}>{children}</a>
+  );
+
+// Enlace a otra entrada. Si aún no se ha publicado (o no existe), queda como texto normal y no da un 404.
+export const Ent = ({ slug, children }: { slug: string; children: React.ReactNode }) =>
+  buscar(slug) ? <A href={`/blog/${slug}`}>{children}</A> : <>{children}</>;
 
 export interface Contenido {
   indice: [string, string][];

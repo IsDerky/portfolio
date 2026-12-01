@@ -1,4 +1,4 @@
-import { H2, P, C, Pre, Gris, Caja, Lista, type Contenido } from '@/components/blog/Prosa';
+import { H2, P, C, Pre, Gris, Caja, Lista, Ent, type Contenido } from '@/components/blog/Prosa';
 
 export const es: Contenido = {
   indice: [['montaje', 'El montaje'], ['quien-llama', 'Quién llama a quién'], ['solo-tunel', 'Servicios solo en el túnel'], ['arranque', 'El orden de arranque'], ['sorpresa', 'La sorpresa de la imagen'], ['aprendido', 'Lo aprendido']],
@@ -9,7 +9,7 @@ export const es: Contenido = {
       <H2 id="montaje">El montaje</H2>
       <P>Una red privada pequeña solo para el túnel: casa tiene la primera dirección y cada máquina de la nube la suya. Nada de malla completa: las máquinas de la nube solo necesitan hablar con casa.</P>
       <Pre><Gris># casa: un [Peer] por máquina de la nube</Gris>{'\n'}[Interface]{'\n'}Address = 10.x.y.1/24{'\n'}PrivateKey = …{'\n\n'}[Peer]{'\n'}PublicKey = …{'\n'}AllowedIPs = 10.x.y.2/32{'\n'}Endpoint = maquina-a.ejemplo:51820{'\n'}PersistentKeepalive = 25</Pre>
-      <P>La configuración la genera Ansible: cada máquina tiene su dirección del túnel en el inventario y el rol monta los <C>[Peer]</C> cruzando las claves públicas.</P>
+      <P>La configuración la genera <Ent slug="ansible-publico-privado">Ansible</Ent>: cada máquina tiene su dirección del túnel en el inventario y el rol monta los <C>[Peer]</C> cruzando las claves públicas.</P>
 
       <H2 id="quien-llama">Quién llama a quién</H2>
       <P>Las máquinas de la nube tienen IP fija y escuchan en el puerto de WireGuard. Casa no escucha: es ella la que conecta hacia fuera, con <C>PersistentKeepalive</C> para que el NAT del router no cierre el túnel. Así, en el router de casa no hay que abrir ningún puerto, y si mi IP cambia, el túnel se rehace solo.</P>
@@ -52,7 +52,7 @@ export const en: Contenido = {
       <H2 id="montaje">The setup</H2>
       <P>A small private network just for the tunnel: home has the first address and each cloud machine has its own. No full mesh: the cloud machines only need to talk to home.</P>
       <Pre><Gris># home: one [Peer] per cloud machine</Gris>{'\n'}[Interface]{'\n'}Address = 10.x.y.1/24{'\n'}PrivateKey = …{'\n\n'}[Peer]{'\n'}PublicKey = …{'\n'}AllowedIPs = 10.x.y.2/32{'\n'}Endpoint = machine-a.example:51820{'\n'}PersistentKeepalive = 25</Pre>
-      <P>Ansible generates the configuration: each machine has its tunnel address in the inventory and the role builds the <C>[Peer]</C> sections by crossing the public keys.</P>
+      <P><Ent slug="ansible-publico-privado">Ansible</Ent> generates the configuration: each machine has its tunnel address in the inventory and the role builds the <C>[Peer]</C> sections by crossing the public keys.</P>
 
       <H2 id="quien-llama">Who calls whom</H2>
       <P>The cloud machines have fixed IPs and listen on the WireGuard port. Home doesn’t listen: it dials out, with <C>PersistentKeepalive</C> so the router’s NAT doesn’t close the tunnel. That way no port has to be opened on the home router, and if my IP changes, the tunnel rebuilds itself.</P>

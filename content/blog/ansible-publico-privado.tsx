@@ -1,10 +1,10 @@
-import { H2, P, C, Pre, Gris, Verde, Caja, Lista, Tabla, type Contenido } from '@/components/blog/Prosa';
+import { H2, P, C, Pre, Gris, Verde, Caja, Lista, Tabla, A, type Contenido } from '@/components/blog/Prosa';
 
 export const es: Contenido = {
   indice: [['por-que', 'Por qué dos repos'], ['reparto', 'Qué va en cada uno'], ['roles', 'Roles que no saben nada de mí'], ['antes-de-publicar', 'Antes de cada push'], ['aprendido', 'Lo aprendido']],
   cuerpo: (
     <>
-      <P>Todo lo que corre en mi servidor de casa está en Ansible: el SSH, el cortafuegos, las copias, la monitorización, los servicios. Quería enseñar ese código, porque es de lo que más he aprendido, pero el inventario dice qué máquinas tengo, dónde están y con qué contraseñas. La solución fue partirlo en dos repositorios.</P>
+      <P>Todo lo que corre en mi servidor de casa está en Ansible: el SSH, el cortafuegos, las copias, la monitorización, los servicios. Quería <A href="https://github.com/IsDerky/homelab">enseñar ese código</A>, porque es de lo que más he aprendido, pero el inventario dice qué máquinas tengo, dónde están y con qué contraseñas. La solución fue partirlo en dos repositorios.</P>
 
       <H2 id="por-que">Por qué dos repos</H2>
       <P>Un solo repo privado es lo cómodo, pero entonces nadie ve el trabajo. Un solo repo público con los secretos cifrados con Vault parece suficiente, y no lo es: aunque las contraseñas vayan cifradas, los nombres de las máquinas, las IPs de la red de casa, los dominios internos y qué servicios hay en cada sitio van en claro. Eso es un mapa para quien quiera entrar.</P>
@@ -53,7 +53,7 @@ export const en: Contenido = {
   indice: [['por-que', 'Why two repos'], ['reparto', 'What goes where'], ['roles', 'Roles that know nothing about me'], ['antes-de-publicar', 'Before every push'], ['aprendido', 'What I learned']],
   cuerpo: (
     <>
-      <P>Everything running on my home server is in Ansible: SSH, the firewall, backups, monitoring, services. I wanted to show that code, since it’s where I’ve learned the most, but the inventory says which machines I have, where they are and with which passwords. The answer was splitting it into two repositories.</P>
+      <P>Everything running on my home server is in Ansible: SSH, the firewall, backups, monitoring, services. I wanted to <A href="https://github.com/IsDerky/homelab">show that code</A>, since it’s where I’ve learned the most, but the inventory says which machines I have, where they are and with which passwords. The answer was splitting it into two repositories.</P>
 
       <H2 id="por-que">Why two repos</H2>
       <P>One private repo is the comfortable option, but then nobody sees the work. One public repo with secrets encrypted with Vault looks like enough, and it isn’t: even with encrypted passwords, machine names, home network IPs, internal domains and which service runs where are all in plain text. That’s a map for anyone who wants in.</P>

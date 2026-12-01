@@ -11,6 +11,7 @@ import { NextIntlClientProvider } from 'next-intl';
 import { getLocale, getMessages } from 'next-intl/server';
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://derkyu.com"),
   title: "Derkyu · Portfolio",
   description: "Junior engineer in Barcelona, working across development, infrastructure and DevOps. Homelab, Ansible, CI/CD and security projects.",
   alternates: { types: { 'application/rss+xml': [{ url: 'https://derkyu.com/rss.xml', title: 'Blog - Alex (Derkyu)' }] } },

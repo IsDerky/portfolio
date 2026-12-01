@@ -1,4 +1,4 @@
-import { H2, P, C, Pre, Rojo, Verde, Gris, Caja, Lista, Tabla, Cronologia, Figura, type Contenido } from '@/components/blog/Prosa';
+import { H2, P, C, Pre, Rojo, Verde, Gris, Caja, Lista, Tabla, Cronologia, Figura, Ent, type Contenido } from '@/components/blog/Prosa';
 
 // 0x34 ('4') frente a 0x74 ('t'): solo cambia el bit 6
 const Bits = ({ etiquetas }: { etiquetas: [string, string] }) => {
@@ -33,7 +33,7 @@ export const es: Contenido = {
       <P>La copia nocturna empezó a fallar con un error raro sobre un índice. El índice estaba bien. Lo que estaba mal era un módulo de RAM que, de vez en cuando, devolvía un bit cambiado. Así lo encontré y así lo aparqué hasta poder cambiarlo.</P>
 
       <H2 id="sintoma">El síntoma</H2>
-      <P>Las copias de mi servidor de casa van con restic a dos sitios: un disco local y la nube. Una noche la de la nube se paró con esto:</P>
+      <P>Las copias de mi servidor de casa van con restic <Ent slug="copias-local-nube">a dos sitios</Ent>: un disco local y la nube. Una noche la de la nube se paró con esto:</P>
       <Pre><Rojo>Fatal: DecodeIndex: invalid ID: encoding/hex: invalid byte: U+0074 &apos;t&apos;</Rojo></Pre>
       <P>restic guarda los identificadores en hexadecimal, así que una <C>t</C> no pinta nada ahí. Lo primero que piensa uno es que el repositorio se ha corrompido. Antes de tocar nada, bajé a local los índices y las claves del repositorio (no los datos) y los revisé uno a uno con <C>restic cat index</C>.</P>
       <P>Los 43 estaban bien. Tres de ellos fallaron la primera vez con «wrong password or no key found» y, al repetir, pasaron. Un fichero que unas veces se lee bien y otras no, sin que nadie lo toque, no es un problema del fichero.</P>
@@ -87,7 +87,7 @@ export const en: Contenido = {
       <P>The nightly backup started failing with an odd error about an index. The index was fine. What was wrong was a RAM module that, every now and then, returned a flipped bit. This is how I found it and how I parked it until I could replace it.</P>
 
       <H2 id="sintoma">The symptom</H2>
-      <P>My home server backs up with restic to two places: a local disk and the cloud. One night the cloud one stopped with this:</P>
+      <P>My home server backs up with restic <Ent slug="copias-local-nube">to two places</Ent>: a local disk and the cloud. One night the cloud one stopped with this:</P>
       <Pre><Rojo>Fatal: DecodeIndex: invalid ID: encoding/hex: invalid byte: U+0074 &apos;t&apos;</Rojo></Pre>
       <P>restic stores IDs in hexadecimal, so a <C>t</C> has no business being there. Your first thought is a corrupted repository. Before touching anything, I copied the repository indexes and keys (not the data) to a local folder and checked them one by one with <C>restic cat index</C>.</P>
       <P>All 43 were fine. Three of them failed the first time with “wrong password or no key found” and passed on a retry. A file that sometimes reads fine and sometimes doesn’t, with nobody touching it, isn’t a problem with the file.</P>

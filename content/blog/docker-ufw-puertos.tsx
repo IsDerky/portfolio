@@ -1,4 +1,4 @@
-import { H2, P, C, Pre, Gris, Rojo, Verde, Caja, Lista, type Contenido } from '@/components/blog/Prosa';
+import { H2, P, C, Pre, Gris, Rojo, Verde, Caja, Lista, Ent, type Contenido } from '@/components/blog/Prosa';
 
 export const es: Contenido = {
   indice: [['ufw', 'Docker se salta ufw'], ['por-que', 'Por qué pasa'], ['soluciones', 'Cómo lo hago ahora'], ['puerto-80', 'El puerto 80 compartido'], ['aprendido', 'Lo aprendido']],
@@ -18,7 +18,7 @@ export const es: Contenido = {
       <Lista>
         <li><strong>Publicar solo en localhost</strong> lo que va detrás de un proxy: <C>-p 127.0.0.1:8080:80</C>. El proxy lo sirve y nada más llega.</li>
         <li><strong>Red del host y atado a una IP concreta</strong> para lo interno, como las bases de datos. Con <C>network_mode: host</C> el servicio escucha en la máquina como cualquier otro, así que su tráfico sí pasa por <C>INPUT</C> y por ufw. Lo ato a la IP del túnel privado y el cortafuegos decide quién entra.</li>
-        <li><strong>La cadena <C>DOCKER-USER</C></strong> cuando necesito filtrar lo que sale de un contenedor, como en la honeypot: Docker la respeta y va antes que sus reglas.</li>
+        <li><strong>La cadena <C>DOCKER-USER</C></strong> cuando necesito filtrar lo que sale de un contenedor, como en <Ent slug="honeypot">la honeypot</Ent>: Docker la respeta y va antes que sus reglas.</li>
         <li><strong>Comprobarlo desde fuera</strong>, no desde la propia máquina. Desde dentro todo «funciona».</li>
       </Lista>
 
@@ -61,7 +61,7 @@ export const en: Contenido = {
       <Lista>
         <li><strong>Publish only on localhost</strong> anything behind a proxy: <C>-p 127.0.0.1:8080:80</C>. The proxy serves it and nothing else reaches it.</li>
         <li><strong>Host network bound to a specific IP</strong> for internal things like databases. With <C>network_mode: host</C> the service listens on the machine like any other, so its traffic does go through <C>INPUT</C> and ufw. I bind it to the private tunnel IP and let the firewall decide who gets in.</li>
-        <li><strong>The <C>DOCKER-USER</C> chain</strong> when I need to filter what leaves a container, as with the honeypot: Docker honours it and it runs before its own rules.</li>
+        <li><strong>The <C>DOCKER-USER</C> chain</strong> when I need to filter what leaves a container, as with <Ent slug="honeypot">the honeypot</Ent>: Docker honours it and it runs before its own rules.</li>
         <li><strong>Check from outside</strong>, not from the machine itself. From inside, everything “works”.</li>
       </Lista>
 

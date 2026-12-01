@@ -1,4 +1,4 @@
-import { H2, P, C, Pre, Gris, Caja, Lista, Tabla, type Contenido } from '@/components/blog/Prosa';
+import { H2, P, C, Pre, Gris, Caja, Lista, Tabla, Ent, type Contenido } from '@/components/blog/Prosa';
 
 export const es: Contenido = {
   indice: [['que', 'Qué se copia'], ['donde', 'A dónde y por qué dos sitios'], ['bases', 'Las bases de datos'], ['fuera', 'Las máquinas de fuera'], ['simulacro', 'El simulacro'], ['avisos', 'Cómo me entero'], ['aprendido', 'Lo aprendido']],
@@ -43,14 +43,14 @@ export const es: Contenido = {
       <Caja tipo="ojo" titulo="Por qué volcados «enteros»">Un volcado cortado a la mitad (disco lleno, proceso matado) existe y pesa algo. Solo abriéndolo se ve que no sirve.</Caja>
 
       <H2 id="avisos">Cómo me entero</H2>
-      <P>Cada copia y cada simulacro dejan su resultado como métrica para Prometheus: cuándo terminó la última bien y si falló. Si una copia falla, me llega un mensaje directo; si pasa demasiado tiempo sin una copia buena, salta una alerta aunque nada haya dado error. Esa segunda es la importante: cubre el caso de que la copia ni siquiera se lance.</P>
+      <P>Cada copia y cada simulacro dejan su resultado como métrica para <Ent slug="monitorizar-sin-volverse-loco">Prometheus</Ent>: cuándo terminó la última bien y si falló. Si una copia falla, me llega un mensaje directo; si pasa demasiado tiempo sin una copia buena, salta una alerta aunque nada haya dado error. Esa segunda es la importante: cubre el caso de que la copia ni siquiera se lance.</P>
 
       <H2 id="aprendido">Lo aprendido</H2>
       <Lista>
         <li>Dos destinos con contraseñas distintas, y las contraseñas fuera de la máquina que se copia.</li>
         <li>Volcar las bases antes de copiarlas.</li>
         <li>Alertar por «hace demasiado que no hay una buena», no solo por «ha fallado».</li>
-        <li>Restaurar de verdad, solo y a menudo. La siguiente entrada cuenta que estas comprobaciones sirvieron para algo que no esperaba.</li>
+        <li>Restaurar de verdad, solo y a menudo. <Ent slug="ram-defectuosa">La siguiente entrada</Ent> cuenta que estas comprobaciones sirvieron para algo que no esperaba.</li>
       </Lista>
     </>
   ),
@@ -99,14 +99,14 @@ export const en: Contenido = {
       <Caja tipo="ojo" titulo="Why “complete” dumps">A dump cut halfway (full disk, killed process) exists and has some size. Only opening it shows it’s useless.</Caja>
 
       <H2 id="avisos">How I find out</H2>
-      <P>Every backup and every drill leaves its result as a Prometheus metric: when the last good one finished and whether it failed. If a backup fails, I get a direct message; if too much time goes by without a good backup, an alert fires even if nothing errored. That second one is the important one: it covers the backup not even starting.</P>
+      <P>Every backup and every drill leaves its result as a <Ent slug="monitorizar-sin-volverse-loco">Prometheus</Ent> metric: when the last good one finished and whether it failed. If a backup fails, I get a direct message; if too much time goes by without a good backup, an alert fires even if nothing errored. That second one is the important one: it covers the backup not even starting.</P>
 
       <H2 id="aprendido">What I learned</H2>
       <Lista>
         <li>Two targets with different passwords, and the passwords off the machine being backed up.</li>
         <li>Dump databases before backing them up.</li>
         <li>Alert on “too long without a good one”, not only on “it failed”.</li>
-        <li>Actually restore, automatically and often. The next post tells how these checks caught something I didn’t expect.</li>
+        <li>Actually restore, automatically and often. <Ent slug="ram-defectuosa">The next post</Ent> tells how these checks caught something I didn’t expect.</li>
       </Lista>
     </>
   ),

@@ -50,25 +50,25 @@ const ResponsiveShape = ({ className = "" }) => (
 const Hero = () => {
   return (
     <Section className="pt-20 pb-8 md:pt-24">
-      <div className="relative">
+      {/* La letra va en cqw (ancho de la tarjeta, no de la ventana): así crece a la vez que la tarjeta y sin saltos */}
+      <div className="relative @container">
           <ResponsiveShape />
 
-          <div className="absolute top-[18%] md:top-[15%] left-[8%] md:left-[7%] transform -translate-y-1/2">
-            <div className="text-xs md:text-base lg:text-lg text-fg-primary">
+          <div className="absolute top-[10%] left-[8%] md:left-[7%] flex flex-col items-start">
+            <div className="leading-normal text-[length:calc(11px+0.45cqw)] md:text-[length:2cqw] text-fg-primary">
               Hey! I&apos;m
             </div>
-          </div>
-
-          <div className="absolute top-[35%] md:top-[32%] left-[8%] md:left-[7%] transform -translate-y-1/2 rotate-[-2deg] md:rotate-[-3deg] origin-left">
-            <TextType
-              text="Derkyu"
-              typingSpeed={400}
-              pauseDuration={2000}
-              showCursor={true}
-              cursorCharacter="|"
-              loop={false}
-              className={`text-4xl sm:text-5xl md:text-4xl lg:text-5xl xl:text-6xl font-bold text-fg-primary ${reenieBeanie.className}`}
-            />
+            <div className="leading-none rotate-[-2deg] md:rotate-[-3deg] origin-left text-[length:calc(22px+3.7cqw)] md:text-[length:6.7cqw]">
+              <TextType
+                text="Derkyu"
+                typingSpeed={400}
+                pauseDuration={2000}
+                showCursor={true}
+                cursorCharacter="|"
+                loop={false}
+                className={`font-bold text-fg-primary ${reenieBeanie.className}`}
+              />
+            </div>
           </div>
 
           <div className="absolute top-[-8%] md:top-[-5%] right-[5%] md:right-[3%] w-[30%] md:w-[35%] h-[45%] md:h-[50%] min-w-[80px] md:min-w-[120px] min-h-[80px] md:min-h-[120px]">
@@ -85,10 +85,10 @@ const Hero = () => {
           </div>
 
           <div className="absolute bottom-[18%] md:bottom-[15%] left-[5%] md:left-[3%] transform translate-y-1/2">
-            <div className={`${poppins.className} text-xs md:text-sm font-light text-fg-secondary`}>
+            <div className={`${poppins.className} text-xs md:text-[length:max(12px,1.56cqw)] font-light text-fg-secondary`}>
               Digital Enjoyer
             </div>
-            <div className={`${poppins.className} text-xs font-light text-fg-muted mt-1`}>
+            <div className={`${poppins.className} text-xs md:text-[length:max(11px,1.34cqw)] font-light text-fg-muted mt-1`}>
               Spain, Barcelona.
             </div>
           </div>
@@ -106,7 +106,7 @@ const Hero = () => {
               transition={{ type: "spring", damping: 25, stiffness: 300 }}
               rotationInterval={3000}
               style={{
-                fontSize: 'clamp(1.2rem, 3.5vw, 2.5rem)',
+                fontSize: 'max(1.2rem, 4.46cqw)',
                 fontWeight: '400'
               }}
             />

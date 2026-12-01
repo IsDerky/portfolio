@@ -9,6 +9,7 @@ import { Meta, Etiquetas, Serie } from '@/components/blog/Tarjeta';
 import { CONTENIDO } from '@/content/blog';
 import { poppins } from '@/lib/fonts';
 import { SERIES, TEXTOS, buscar, publicadas, type Entrada, type Idioma } from '@/lib/blog';
+import { alternativas, urlIdioma } from '@/lib/seo';
 
 // Una entrada programada da 404 hasta su fecha
 export const dynamic = 'force-dynamic';
@@ -19,13 +20,17 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const { slug } = await params;
   const e = buscar(slug);
   if (!e) return {};
-  const { titulo, entradilla } = e[await idiomaActual()];
+  const idioma = await idiomaActual();
+  const { titulo, entradilla } = e[idioma];
+  const ruta = `/blog/${slug}`;
+  const images = [{ url: `/og?slug=${slug}&lang=${idioma}`, width: 1200, height: 630, alt: titulo }];
 
   return {
     title: `${titulo} - Alex (Derkyu)`,
     description: entradilla,
-    openGraph: { title: titulo, description: entradilla, url: `https://derkyu.com/blog/${slug}`, siteName: 'Alex (Derkyu)', type: 'article', publishedTime: e.fecha },
-    twitter: { card: 'summary_large_image', title: titulo, description: entradilla },
+    alternates: alternativas(ruta, idioma),
+    openGraph: { title: titulo, description: entradilla, url: urlIdioma(ruta, idioma), siteName: 'Alex (Derkyu)', type: 'article', publishedTime: e.fecha, locale: idioma === 'es' ? 'es_ES' : 'en_GB', images },
+    twitter: { card: 'summary_large_image', title: titulo, description: entradilla, images },
   };
 }
 
