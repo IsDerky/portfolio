@@ -46,6 +46,38 @@ const DETALLE = 'transition-all duration-300 [@media(hover:hover)]:opacity-0 [@m
 const ICONO = 'absolute top-3 right-3 text-fg-primary/40 -rotate-12 transition-all duration-500 ease-out group-hover:rotate-12 group-hover:scale-110 group-hover:text-fg-primary/70';
 const ICONO_DIBUJO = cn(ICONO, 'hidden [@media(hover:hover)]:block group-hover:opacity-0');
 
+// Icono que al pasar el ratón se pinta con un degradado (los <linearGradient> de Degradados).
+// Son dos copias encima: la normal se apaga y la de color se enciende, porque el trazo no se puede
+// animar de un color a un degradado.
+const IconoColor = ({ icono, degradado }: { icono: (p: { className: string; color?: string }) => ReactNode; degradado: string }) => (
+  <span className="absolute top-3 right-3 block size-[18px] -rotate-12 transition-transform duration-500 ease-out group-hover:rotate-12 group-hover:scale-110">
+    {icono({ className: 'absolute inset-0 text-fg-primary/40 transition-opacity duration-500 group-hover:opacity-0' })}
+    {icono({ className: 'absolute inset-0 opacity-0 transition-opacity duration-500 group-hover:opacity-100', color: `url(#${degradado})` })}
+  </span>
+);
+
+const BLAU = '#004D98';
+const GRANA = '#A50044';
+const Degradados = () => (
+  <svg width="0" height="0" className="absolute" aria-hidden="true" focusable="false">
+    <defs>
+      {/* Barça: franjas verticales blaugrana */}
+      <linearGradient id="hobby-barca" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="24" y2="0">
+        {[0, 1, 2, 3].flatMap((i) => [
+          <stop key={`${i}a`} offset={i / 4} stopColor={i % 2 ? GRANA : BLAU} />,
+          <stop key={`${i}b`} offset={(i + 1) / 4} stopColor={i % 2 ? GRANA : BLAU} />,
+        ])}
+      </linearGradient>
+      {/* GTA VI: rosa a azul, en diagonal */}
+      <linearGradient id="hobby-gta" gradientUnits="userSpaceOnUse" x1="2" y1="4" x2="22" y2="20">
+        <stop offset="0" stopColor="#FF4FA0" />
+        <stop offset="0.5" stopColor="#B05CFF" />
+        <stop offset="1" stopColor="#2FB8FF" />
+      </linearGradient>
+    </defs>
+  </svg>
+);
+
 const Punto = () => <span className="inline-block w-1.5 h-1.5 rounded-full bg-fg-primary mr-1.5 align-middle motion-safe:animate-pulse" />;
 
 // Con ratón, el dibujo entra rodando y sustituye al icono; en táctil se ve siempre
@@ -86,6 +118,7 @@ export default function HobbyGrid() {
 
   return (
     <div className="grid grid-cols-2 md:grid-cols-3 gap-3" role="list">
+      <Degradados />
       <Tarjeta
         nombre={t('bikes')}
         className="col-span-2"
@@ -109,8 +142,13 @@ export default function HobbyGrid() {
         {COCHE}
       </Tarjeta>
 
-      <Tarjeta nombre={t('football')} icono={<Icon iconNode={soccerBall} size={18} className={ICONO} />}>{EQUIPO}</Tarjeta>
-      <Tarjeta nombre={t('games')} icono={<Gamepad2 size={18} className={ICONO} />}>{JUEGO}</Tarjeta>
+      <Tarjeta
+        nombre={t('football')}
+        icono={<IconoColor degradado="hobby-barca" icono={(p) => <Icon iconNode={soccerBall} size={18} {...p} />} />}
+      >
+        {EQUIPO}
+      </Tarjeta>
+      <Tarjeta nombre={t('games')} icono={<IconoColor degradado="hobby-gta" icono={(p) => <Gamepad2 size={18} {...p} />} />}>{JUEGO}</Tarjeta>
       <Tarjeta nombre={t('code')} className="col-span-2 md:col-span-1" icono={<Code2 size={18} className={ICONO} />}>
         {commit?.fecha && <span title={commit.repo}>{hace(commit.fecha, idioma)}</span>}
       </Tarjeta>

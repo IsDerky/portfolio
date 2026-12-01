@@ -5,11 +5,13 @@ import { reenieBeanie, poppins, permanentMarker } from "@/lib/fonts";
 import TextType from "@/components/TextType";
 import RotatingText from "@/components/RotatingText";
 import Section from "@/components/layout/Section";
+import CargadorModelo from "@/components/CargadorModelo";
 
 // Kyu, la mascota, con su homelab (vóxeles). Solo en el cliente: usa WebGL.
+// El spinner sale ya mientras baja three.js, no solo mientras baja el modelo.
 const VoxelViewer = dynamic(() => import("@/components/VoxelViewer"), {
   ssr: false,
-  loading: () => null,
+  loading: () => <div className="relative w-full h-full"><CargadorModelo /></div>,
 });
 
 const ResponsiveShape = ({ className = "" }) => (

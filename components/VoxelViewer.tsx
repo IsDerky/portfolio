@@ -4,13 +4,27 @@ import { useEffect, useRef, useState } from 'react';
 import * as THREE from 'three';
 import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
 import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
+import CargadorModelo from '@/components/CargadorModelo';
+import { cn } from '@/lib/utils';
 
-// Escena de vóxeles con la presentación del primer portfolio: cámara ortográfica,
-// entrada dando vueltas y luego giro lento. Se puede girar con el ratón; sin zoom.
-const easeOutCirc = (x: number) => Math.sqrt(1 - Math.pow(x - 1, 4));
+// Escena de vóxeles: cámara ortográfica, entrada dando vueltas cuando el modelo ya está cargado
+// y luego giro lento. Se puede girar con el ratón; sin zoom.
 const INICIO = new THREE.Vector3(20 * Math.sin(0.2 * Math.PI), 10, 20 * Math.cos(0.2 * Math.PI));
 const ELEVACION = Math.atan2(INICIO.y, Math.hypot(INICIO.x, INICIO.z));
-const FOTOGRAMAS_ENTRADA = 100;
+
+// Entrada: vueltas y duración. Acaba a la velocidad del giro lento, sin tirón al enlazar.
+const VUELTAS_ENTRADA = 1.25;
+const DURACION_ENTRADA = 2.4; // s
+const GIRO_LENTO = 1.6; // autoRotateSpeed de OrbitControls (1 = una vuelta por minuto)
+const OMEGA = ((2 * Math.PI) / 60) * GIRO_LENTO; // rad/s
+const easeOutCubic = (x: number) => 1 - Math.pow(1 - x, 3);
+const anguloEntrada = (t: number) =>
+  OMEGA * t + (VUELTAS_ENTRADA * 2 * Math.PI - OMEGA * DURACION_ENTRADA) * easeOutCubic(Math.min(t / DURACION_ENTRADA, 1));
+
+// Fotogramas por segundo como máximo: el giro lento no necesita más y así no se come la GPU
+// (con un vídeo abierto en otra ventana, la GPU es la misma).
+const FPS_ENTRADA = 60;
+const FPS_GIRO = 30;
 
 export default function VoxelViewer({ url, label }: { url: string; label: string }) {
   const caja = useRef<HTMLDivElement>(null);
@@ -21,10 +35,12 @@ export default function VoxelViewer({ url, label }: { url: string; label: string
     if (!el) return;
     const quieto = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-    const renderer = new THREE.WebGLRenderer({ alpha: true, antialias: true });
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+    const renderer = new THREE.WebGLRenderer({ alpha: true, antialias: true, powerPreference: 'low-power' });
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 1.5));
     renderer.shadowMap.enabled = true;
     renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+    // la luz y el modelo no se mueven (solo gira la cámara): la sombra se calcula una vez
+    renderer.shadowMap.autoUpdate = false;
     renderer.domElement.style.display = 'block';
     el.appendChild(renderer.domElement);
 
@@ -43,7 +59,10 @@ export default function VoxelViewer({ url, label }: { url: string; label: string
     controles.enablePan = false;
     controles.enableZoom = false;
     controles.autoRotate = !quieto;
-    controles.autoRotateSpeed = 1.6;
+    controles.autoRotateSpeed = GIRO_LENTO;
+
+    let listo = false;
+    const dibujar = () => { if (listo) renderer.render(escena, camara); };
 
     // radio horizontal y semialtura del modelo ya centrado, para encuadrarlo girando
     let radio = 1;
@@ -57,9 +76,52 @@ export default function VoxelViewer({ url, label }: { url: string; label: string
       const s = Math.max((radio * 1.04) / aspecto, (semialto * Math.cos(ELEVACION) + radio * Math.sin(ELEVACION)) * 1.04);
       Object.assign(camara, { left: -s * aspecto, right: s * aspecto, top: s, bottom: -s });
       camara.updateProjectionMatrix();
+      dibujar();
     };
     const observador = new ResizeObserver(encuadrar);
     observador.observe(el);
+
+    // --- bucle: solo corre con el modelo cargado, en pantalla y con la pestaña visible ---
+    let inicioEntrada = -1; // ms; -1 = aún no ha empezado
+    let anterior = 0;
+    let arrastrando = false;
+    const fotograma = (ahora: number) => {
+      if (inicioEntrada < 0) { inicioEntrada = ahora; anterior = ahora; }
+      const t = (ahora - inicioEntrada) / 1000;
+      const enEntrada = !quieto && t < DURACION_ENTRADA;
+      const fps = enEntrada || arrastrando ? FPS_ENTRADA : FPS_GIRO;
+      // margen de 1 ms para no saltarse fotogramas por redondeo del vsync
+      if (ahora - anterior < 1000 / fps - 1 && ahora !== inicioEntrada) return;
+      const dt = Math.min((ahora - anterior) / 1000, 0.1);
+      anterior = ahora;
+      if (enEntrada) {
+        const a = -anguloEntrada(t);
+        camara.position.set(INICIO.x * Math.cos(a) + INICIO.z * Math.sin(a), INICIO.y, INICIO.z * Math.cos(a) - INICIO.x * Math.sin(a));
+        camara.lookAt(0, 0, 0);
+      } else {
+        controles.update(dt);
+      }
+      dibujar();
+    };
+
+    let enPantalla = true;
+    let corriendo = false;
+    const ajustarBucle = () => {
+      // con movimiento reducido no hay bucle: se dibuja solo al arrastrar (evento change)
+      const debe = listo && !quieto && enPantalla && document.visibilityState === 'visible';
+      if (debe === corriendo) return;
+      corriendo = debe;
+      if (debe) anterior = performance.now();
+      renderer.setAnimationLoop(debe ? fotograma : null);
+    };
+    const vista = new IntersectionObserver(([e]) => { enPantalla = e.isIntersecting; ajustarBucle(); });
+    vista.observe(el);
+    document.addEventListener('visibilitychange', ajustarBucle);
+    const alEmpezar = () => { arrastrando = true; };
+    const alAcabar = () => { arrastrando = false; };
+    controles.addEventListener('start', alEmpezar);
+    controles.addEventListener('end', alAcabar);
+    if (quieto) controles.addEventListener('change', dibujar);
 
     const desechables: { dispose: () => void }[] = [];
     let vivo = true;
@@ -92,26 +154,11 @@ export default function VoxelViewer({ url, label }: { url: string; label: string
       desechables.push(suelo.geometry, suelo.material as THREE.Material);
       Object.assign(sol.shadow.camera, { left: -radio * 1.4, right: radio * 1.4, top: radio * 1.4, bottom: -radio * 1.4 });
       sol.shadow.camera.updateProjectionMatrix();
+      renderer.shadowMap.needsUpdate = true;
+      listo = true;
       encuadrar();
       setCargando(false);
-    });
-
-    // solo se dibuja mientras se ve
-    let visible = true;
-    const vista = new IntersectionObserver(([e]) => { visible = e.isIntersecting; });
-    vista.observe(el);
-    let fotograma = quieto ? FOTOGRAMAS_ENTRADA + 1 : 0;
-    renderer.setAnimationLoop(() => {
-      if (!visible) return;
-      if (fotograma <= FOTOGRAMAS_ENTRADA) {
-        const a = -easeOutCirc(fotograma / 120) * Math.PI * 20;
-        fotograma++;
-        camara.position.set(INICIO.x * Math.cos(a) + INICIO.z * Math.sin(a), INICIO.y, INICIO.z * Math.cos(a) - INICIO.x * Math.sin(a));
-        camara.lookAt(0, 0, 0);
-      } else {
-        controles.update();
-      }
-      renderer.render(escena, camara);
+      ajustarBucle();
     });
 
     return () => {
@@ -119,20 +166,26 @@ export default function VoxelViewer({ url, label }: { url: string; label: string
       renderer.setAnimationLoop(null);
       observador.disconnect();
       vista.disconnect();
+      document.removeEventListener('visibilitychange', ajustarBucle);
       controles.dispose();
       desechables.forEach((d) => d.dispose());
       renderer.dispose();
+      renderer.forceContextLoss();
       renderer.domElement.remove();
     };
   }, [url]);
 
   return (
-    <div ref={caja} className="relative w-full h-full cursor-grab active:cursor-grabbing" role="img" aria-label={label}>
-      {cargando && (
-        <div className="absolute inset-0 flex items-center justify-center">
-          <div className="animate-spin rounded-full h-10 w-10 md:h-12 md:w-12 border-2 border-transparent border-t-fg-subtle border-r-fg-subtle" style={{ animationDuration: '0.6s' }} />
-        </div>
+    <div
+      ref={caja}
+      className={cn(
+        'relative w-full h-full cursor-grab active:cursor-grabbing [&>canvas]:transition-opacity [&>canvas]:duration-500',
+        cargando && '[&>canvas]:opacity-0',
       )}
+      role="img"
+      aria-label={label}
+    >
+      <CargadorModelo oculto={!cargando} />
     </div>
   );
 }
