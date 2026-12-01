@@ -1,4 +1,4 @@
-import { H2, P, C, Pre, Caja, Lista, Tabla, type Contenido } from '@/components/blog/Prosa';
+import { H2, P, C, Pre, Caja, Lista, Tabla, Ent, type Contenido } from '@/components/blog/Prosa';
 
 export const es: Contenido = {
   indice: [['piezas', 'Las piezas'], ['regla', 'La regla de las alertas'], ['las-que-quedan', 'Las que quedan'], ['quitado', 'Lo que quité'], ['vigilante', 'Quién vigila al vigilante'], ['aprendido', 'Lo aprendido']],
@@ -15,7 +15,7 @@ export const es: Contenido = {
         ['Alertmanager', 'Decide qué alerta llega y a dónde'],
         ['Grafana', 'Paneles para mirar cuando quiero, no para que me miren a mí'],
       ]} />
-      <P>Todo en contenedores y todo por Ansible, con las reglas de alerta en el repo y sus pruebas con <C>promtool</C>, para que una regla mal escrita falle en el CI y no el día que hace falta.</P>
+      <P>Todo en contenedores y todo por <Ent slug="ansible-publico-privado">Ansible</Ent>, con las reglas de alerta en el repo y sus pruebas con <C>promtool</C>, para que una regla mal escrita falle en el CI y no el día que hace falta.</P>
 
       <H2 id="regla">La regla de las alertas</H2>
       <Caja tipo="ojo" titulo="Solo avisa lo que me pide hacer algo">Si al recibir un aviso no hay nada que hacer, no es una alerta: es una métrica para un panel.</Caja>
@@ -68,7 +68,7 @@ export const en: Contenido = {
         ['Alertmanager', 'Decides which alert gets through and where'],
         ['Grafana', 'Dashboards to look at when I want, not to be looked at'],
       ]} />
-      <P>All in containers and all through Ansible, with alert rules in the repo and tested with <C>promtool</C>, so a badly written rule fails in CI and not on the day it’s needed.</P>
+      <P>All in containers and all through <Ent slug="ansible-publico-privado">Ansible</Ent>, with alert rules in the repo and tested with <C>promtool</C>, so a badly written rule fails in CI and not on the day it’s needed.</P>
 
       <H2 id="regla">The alerting rule</H2>
       <Caja tipo="ojo" titulo="Only alert on what needs me to act">If there’s nothing to do when an alert arrives, it isn’t an alert: it’s a metric for a dashboard.</Caja>

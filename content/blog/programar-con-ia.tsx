@@ -1,4 +1,4 @@
-import { H2, P, C, Caja, Lista, type Contenido } from '@/components/blog/Prosa';
+import { H2, P, C, Caja, Lista, Ent, type Contenido } from '@/components/blog/Prosa';
 
 export const es: Contenido = {
   indice: [['como', 'Cómo trabajo'], ['bien', 'Lo que hace bien'], ['mal', 'Dónde se equivoca'], ['reglas', 'Mis reglas'], ['aprendido', 'Lo aprendido']],
@@ -13,7 +13,7 @@ export const es: Contenido = {
       <Lista>
         <li><strong>Leer mucho código rápido</strong> y encontrar dónde se toca algo, incluido código de terceros que no conozco.</li>
         <li><strong>Escribir las pruebas</strong> que a mí me da pereza escribir: scripts que montan el caso, comprueban y terminan en «TODO OK» o en la lista de fallos.</li>
-        <li><strong>Investigar un fallo</strong> cruzando logs, configuración y código. Con la RAM defectuosa fue el que juntó las pistas.</li>
+        <li><strong>Investigar un fallo</strong> cruzando logs, configuración y código. Con la <Ent slug="ram-defectuosa">RAM defectuosa</Ent> fue el que juntó las pistas.</li>
         <li><strong>Lo aburrido bien hecho</strong>: un rol de Ansible con su README, sus comprobaciones y su prueba local.</li>
       </Lista>
 
@@ -24,7 +24,7 @@ export const es: Contenido = {
         <li><strong>Se confunde de entorno.</strong> Windows, WSL, el servidor: si no le dices dónde se ejecuta cada cosa, mezcla rutas y comillas.</li>
         <li><strong>Las pruebas que escribe también se equivocan.</strong> Un fallo en una prueba puede ser de la prueba. Pasó con una fecha: la prueba esperaba «el lunes» y el lunes era mañana.</li>
       </Lista>
-      <Caja tipo="bien" titulo="El caso que más me gustó">Al probar una configuración nueva de un servidor web, la prueba falló porque el puerto 80 estaba ocupado. Mirando por qué, salió que ese servidor abría el 80 por su cuenta, y en producción eso habría roto la renovación de un certificado dos meses después. Lo cuento en la entrada de Docker y los puertos.</Caja>
+      <Caja tipo="bien" titulo="El caso que más me gustó">Al probar una configuración nueva de un servidor web, la prueba falló porque el puerto 80 estaba ocupado. Mirando por qué, salió que ese servidor abría el 80 por su cuenta, y en producción eso habría roto la renovación de un certificado dos meses después. Lo cuento en <Ent slug="docker-ufw-puertos">la entrada de Docker y los puertos</Ent>.</Caja>
 
       <H2 id="reglas">Mis reglas</H2>
       <Lista>
@@ -44,7 +44,7 @@ export const es: Contenido = {
         <li>Revisar lo que escribe sigue siendo mi trabajo, y tiene que serlo.</li>
         <li>Ha cambiado más qué cosas me atrevo a hacer que lo rápido que las hago. Este blog, por ejemplo.</li>
       </Lista>
-      <P>Curiosamente, en la honeypot el usuario <C>claude</C> aparece 521 veces en un mes: los bots ya dan por hecho que hay máquinas con un usuario para un asistente. El mío no tiene contraseña: entra solo con clave y solo puede leer.</P>
+      <P>Curiosamente, en <Ent slug="honeypot">la honeypot</Ent> el usuario <C>claude</C> aparece 521 veces en un mes: los bots ya dan por hecho que hay máquinas con un usuario para un asistente. El mío no tiene contraseña: entra solo con clave y solo puede leer.</P>
     </>
   ),
 };
@@ -62,7 +62,7 @@ export const en: Contenido = {
       <Lista>
         <li><strong>Reading lots of code fast</strong> and finding where something is touched, including third-party code I don’t know.</li>
         <li><strong>Writing the tests</strong> I can’t be bothered to: scripts that set up the case, check it and end in “ALL OK” or a list of failures.</li>
-        <li><strong>Chasing a bug</strong> across logs, configuration and code. With the faulty RAM, it was the one that put the clues together.</li>
+        <li><strong>Chasing a bug</strong> across logs, configuration and code. With the <Ent slug="ram-defectuosa">faulty RAM</Ent>, it was the one that put the clues together.</li>
         <li><strong>Boring things done right</strong>: an Ansible role with its README, its checks and its local test.</li>
       </Lista>
 
@@ -73,7 +73,7 @@ export const en: Contenido = {
         <li><strong>It mixes up environments.</strong> Windows, WSL, the server: unless told where each thing runs, it mixes paths and quoting.</li>
         <li><strong>Its tests can be wrong too.</strong> A failing test may be the test’s fault. It happened with a date: the test expected “Monday” and Monday was tomorrow.</li>
       </Lista>
-      <Caja tipo="bien" titulo="My favourite case">While testing a new web server configuration, the test failed because port 80 was taken. Looking into why, it turned out that server opened port 80 on its own, and in production that would have broken a certificate renewal two months later. It’s in the Docker and ports post.</Caja>
+      <Caja tipo="bien" titulo="My favourite case">While testing a new web server configuration, the test failed because port 80 was taken. Looking into why, it turned out that server opened port 80 on its own, and in production that would have broken a certificate renewal two months later. It’s in <Ent slug="docker-ufw-puertos">the Docker and ports post</Ent>.</Caja>
 
       <H2 id="reglas">My rules</H2>
       <Lista>
@@ -93,7 +93,7 @@ export const en: Contenido = {
         <li>Reviewing what it writes is still my job, and it should be.</li>
         <li>What changed most is which things I dare to take on, more than how fast I do them. This blog, for instance.</li>
       </Lista>
-      <P>Funnily enough, on the honeypot the username <C>claude</C> shows up 521 times in a month: bots already assume there are machines with a user for an assistant. Mine has no password: it logs in only with a key and can only read.</P>
+      <P>Funnily enough, on <Ent slug="honeypot">the honeypot</Ent> the username <C>claude</C> shows up 521 times in a month: bots already assume there are machines with a user for an assistant. Mine has no password: it logs in only with a key and can only read.</P>
     </>
   ),
 };

@@ -12,12 +12,17 @@ export default getRequestConfig(async () => {
   const cookieStore = await cookies();
   const cookieLocale = cookieStore.get('locale')?.value;
 
+  const headersList = await headers();
+  // ?lang= en la URL (lo pasa proxy.ts) manda sobre la cookie
+  const urlLocale = headersList.get('x-locale') ?? '';
+
   let locale: Locale = 'en';
 
-  if (cookieLocale && isValidLocale(cookieLocale)) {
+  if (isValidLocale(urlLocale)) {
+    locale = urlLocale;
+  } else if (cookieLocale && isValidLocale(cookieLocale)) {
     locale = cookieLocale;
   } else {
-    const headersList = await headers();
     const acceptLang = headersList.get('accept-language') ?? '';
     const detected = acceptLang.split(',')[0].split('-')[0].toLowerCase();
     if (isValidLocale(detected)) {

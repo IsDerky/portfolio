@@ -1,4 +1,4 @@
-import { H2, P, C, Pre, Gris, Caja, Lista, Tabla, type Contenido } from '@/components/blog/Prosa';
+import { H2, P, C, Pre, Gris, Caja, Lista, Tabla, A, type Contenido } from '@/components/blog/Prosa';
 
 export const es: Contenido = {
   indice: [['por-que', 'Por qué'], ['pila', 'La pila'], ['conpty', 'Pelearse con ConPTY'], ['claude', 'Claude por stream-json'], ['numeros', 'Los números'], ['aprendido', 'Lo aprendido']],
@@ -55,7 +55,7 @@ export const es: Contenido = {
         <li>Las pruebas automáticas del navegador no lo ven todo. Arrastrar pestañas funcionaba en la prueba y no con el ratón de verdad, porque Tauri se quedaba los arrastres para soltar archivos del Explorador.</li>
         <li>Hacerme la herramienta con la que trabajo cambia cómo trabajo: cada cosa que me molestaba ahora tiene arreglo.</li>
       </Lista>
-      <P>El código está en <C>github.com/IsDerky/kyu-terminal</C>, con instaladores para Windows y Linux.</P>
+      <P>El código está en <A href="https://github.com/IsDerky/kyu-terminal">github.com/IsDerky/kyu-terminal</A>, con instaladores para Windows y Linux.</P>
       <P><Gris>Y sí, buena parte de Kyu la he escrito con Claude dentro de Kyu.</Gris></P>
     </>
   ),
@@ -116,7 +116,7 @@ export const en: Contenido = {
         <li>Automated browser tests don’t see everything. Dragging tabs worked in the test and not with a real mouse, because Tauri was keeping drags for itself to accept files from Explorer.</li>
         <li>Building the tool I work with changes how I work: everything that annoyed me now has a fix.</li>
       </Lista>
-      <P>The code is at <C>github.com/IsDerky/kyu-terminal</C>, with installers for Windows and Linux.</P>
+      <P>The code is at <A href="https://github.com/IsDerky/kyu-terminal">github.com/IsDerky/kyu-terminal</A>, with installers for Windows and Linux.</P>
       <P><Gris>And yes, a good part of Kyu was written with Claude inside Kyu.</Gris></P>
     </>
   ),

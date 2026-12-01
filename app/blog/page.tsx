@@ -7,18 +7,25 @@ import Footer from '@/components/sections/Footer';
 import { Tarjeta } from '@/components/blog/Tarjeta';
 import { poppins } from '@/lib/fonts';
 import { ETIQUETAS, TEXTOS, publicadas, type Etiqueta, type Idioma } from '@/lib/blog';
+import { alternativas, urlIdioma } from '@/lib/seo';
 
 // La lista depende del día: lo programado aparece solo cuando llega su fecha
 export const dynamic = 'force-dynamic';
 
-const description = 'Notes from running my home server: networking, security, monitoring, backups and hardware.';
+export async function generateMetadata(): Promise<Metadata> {
+  const idioma: Idioma = (await getLocale()) === 'es' ? 'es' : 'en';
+  const title = 'Blog - Alex (Derkyu)';
+  const description = TEXTOS[idioma].descripcion;
+  const images = [`/og?lang=${idioma}`];
 
-export const metadata: Metadata = {
-  title: 'Blog - Alex (Derkyu)',
-  description,
-  openGraph: { title: 'Blog - Alex (Derkyu)', description, url: 'https://derkyu.com/blog', siteName: 'Alex (Derkyu)', type: 'website' },
-  twitter: { card: 'summary_large_image', title: 'Blog - Alex (Derkyu)', description },
-};
+  return {
+    title,
+    description,
+    alternates: alternativas('/blog', idioma),
+    openGraph: { title, description, url: urlIdioma('/blog', idioma), siteName: 'Alex (Derkyu)', type: 'website', images },
+    twitter: { card: 'summary_large_image', title, description, images },
+  };
+}
 
 export default async function BlogPage({ searchParams }: { searchParams: Promise<{ tag?: string }> }) {
   const idioma: Idioma = (await getLocale()) === 'es' ? 'es' : 'en';

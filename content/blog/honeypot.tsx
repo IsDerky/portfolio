@@ -1,4 +1,4 @@
-import { H2, P, C, Pre, Gris, Caja, Lista, Tabla, type Contenido } from '@/components/blog/Prosa';
+import { H2, P, C, Pre, Gris, Caja, Lista, Tabla, A, Ent, type Contenido } from '@/components/blog/Prosa';
 
 const n = (x: number, idioma: 'es' | 'en') => x.toLocaleString(idioma === 'es' ? 'es-ES' : 'en-GB');
 
@@ -20,7 +20,7 @@ export const es: Contenido = {
   indice: [['montaje', 'El montaje'], ['aislado', 'Que no se escape'], ['cifras', 'Treinta días en cifras'], ['usuarios', 'Usuarios y contraseñas'], ['dentro', 'Qué hacen cuando creen que han entrado'], ['web', 'El señuelo web'], ['cambios', 'Lo que me llevo a mis máquinas']],
   cuerpo: (
     <>
-      <P>Un honeypot es una máquina falsa puesta a propósito para que la ataquen. La mía es Cowrie: un SSH y un Telnet que aceptan casi cualquier contraseña y enseñan una shell de mentira. Todo lo que hacen se apunta. Estos son treinta días de datos.</P>
+      <P>Un honeypot es una máquina falsa puesta a propósito para que la ataquen. La mía es <A href="/works/cowrie-honeypot">Cowrie</A>: un SSH y un Telnet que aceptan casi cualquier contraseña y enseñan una shell de mentira. Todo lo que hacen se apunta. Estos son treinta días de datos.</P>
 
       <H2 id="montaje">El montaje</H2>
       <P>Cowrie corre en un contenedor en mi servidor de casa, con los puertos de SSH y Telnet abiertos a internet apuntando a él. Mi SSH de verdad es otro y solo acepta claves. Un recolector lee los logs de Cowrie y los guarda agregados por hora en una base SQLite, que es de donde salen todas las cifras de abajo, con el país y la red de cada IP.</P>
@@ -29,7 +29,7 @@ export const es: Contenido = {
       <P>Invitar a los bots a entrar en tu casa tiene un riesgo obvio: que el contenedor sirva de trampolín hacia la red local. Lo aíslo por capas:</P>
       <Lista>
         <li>Usuario sin privilegios, sistema de ficheros de solo lectura y sin capacidades extra.</li>
-        <li>Reglas en la cadena <C>DOCKER-USER</C> de iptables que no dejan salir al contenedor hacia la red local.</li>
+        <li>Reglas en la <Ent slug="docker-ufw-puertos">cadena <C>DOCKER-USER</C></Ent> de iptables que no dejan salir al contenedor hacia la red local.</li>
         <li>Una prueba de aislamiento al arrancar: si desde dentro se llega a algo que no debería, el servicio se para solo.</li>
       </Lista>
       <Caja tipo="mal" titulo="Lo que no hace">No ejecuta nada de verdad. Los ficheros que descargan se guardan para mirarlos, pero nunca se ejecutan.</Caja>
@@ -73,7 +73,7 @@ export const en: Contenido = {
   indice: [['montaje', 'The setup'], ['aislado', 'Keeping it contained'], ['cifras', 'Thirty days in numbers'], ['usuarios', 'Usernames and passwords'], ['dentro', 'What they do once “in”'], ['web', 'The web decoy'], ['cambios', 'What I take to my machines']],
   cuerpo: (
     <>
-      <P>A honeypot is a fake machine put out on purpose to be attacked. Mine is Cowrie: an SSH and a Telnet that accept almost any password and show a fake shell. Everything they do is logged. This is thirty days of data.</P>
+      <P>A honeypot is a fake machine put out on purpose to be attacked. Mine is <A href="/works/cowrie-honeypot">Cowrie</A>: an SSH and a Telnet that accept almost any password and show a fake shell. Everything they do is logged. This is thirty days of data.</P>
 
       <H2 id="montaje">The setup</H2>
       <P>Cowrie runs in a container on my home server, with the SSH and Telnet ports open to the internet pointing at it. My real SSH is a different one and only takes keys. A collector reads Cowrie’s logs and stores them aggregated per hour in a SQLite database, which is where every number below comes from, along with each IP’s country and network.</P>
@@ -82,7 +82,7 @@ export const en: Contenido = {
       <P>Inviting bots into your house has an obvious risk: the container becoming a stepping stone into the local network. I isolate it in layers:</P>
       <Lista>
         <li>An unprivileged user, a read-only filesystem and no extra capabilities.</li>
-        <li>Rules in iptables’ <C>DOCKER-USER</C> chain that stop the container from reaching the local network.</li>
+        <li>Rules in iptables’ <Ent slug="docker-ufw-puertos"><C>DOCKER-USER</C> chain</Ent> that stop the container from reaching the local network.</li>
         <li>An isolation test at startup: if something that shouldn’t be reachable is reachable from inside, the service stops itself.</li>
       </Lista>
       <Caja tipo="mal" titulo="What it doesn’t do">It doesn’t run anything for real. Files they download are kept for inspection but never executed.</Caja>

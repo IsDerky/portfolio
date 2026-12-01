@@ -1,12 +1,13 @@
 import Link from 'next/link';
 import { Calendar, Clock, Layers } from 'lucide-react';
 import { poppins } from '@/lib/fonts';
+import { minutos } from '@/content/blog';
 import { ETIQUETAS, SERIES, TEXTOS, fechaLarga, type Entrada, type Idioma } from '@/lib/blog';
 
 export const Meta = ({ e, idioma }: { e: Entrada; idioma: Idioma }) => (
   <div className={`${poppins.className} flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-fg-muted`}>
     <span className="inline-flex items-center gap-1.5"><Calendar size={13} />{fechaLarga(e.fecha, idioma)}</span>
-    <span className="inline-flex items-center gap-1.5"><Clock size={13} />{e.min} {TEXTOS[idioma].min}</span>
+    <span className="inline-flex items-center gap-1.5"><Clock size={13} />{minutos(e.slug, idioma)} {TEXTOS[idioma].min}</span>
   </div>
 );
 

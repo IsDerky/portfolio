@@ -23,3 +23,24 @@ export const CONTENIDO: Record<string, { es: Contenido; en: Contenido }> = {
   'programar-con-ia': ia,
   'kyu-terminal': kyu,
 };
+
+// Palabras de un trozo de JSX: el texto y las props (tablas, cajas, figuras…), no los nombres de las etiquetas
+const palabras = (n: unknown): number => {
+  if (typeof n === 'string') return n.split(/\s+/).filter(Boolean).length;
+  if (Array.isArray(n)) return n.reduce((s: number, x) => s + palabras(x), 0);
+  if (n && typeof n === 'object' && 'props' in n) {
+    const props = (n as { props: Record<string, unknown> }).props;
+    return Object.entries(props).reduce((s, [k, v]) => (k === 'className' || k === 'id' || k === 'href' || k === 'slug' ? s : s + palabras(v)), 0);
+  }
+
+  return 0;
+};
+
+const PALABRAS_POR_MINUTO = 200;
+
+// Minutos de lectura, contados sobre el texto de la entrada en ese idioma
+export const minutos = (slug: string, idioma: 'es' | 'en'): number => {
+  const c = CONTENIDO[slug]?.[idioma];
+
+  return c ? Math.max(1, Math.round(palabras(c.cuerpo) / PALABRAS_POR_MINUTO)) : 1;
+};

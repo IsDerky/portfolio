@@ -1,9 +1,8 @@
-import { publicadas, ETIQUETAS, type Idioma } from '@/lib/blog';
+import { publicadas, ETIQUETAS, TEXTOS, type Idioma } from '@/lib/blog';
+import { WEB } from '@/lib/seo';
 
 // Las programadas entran solas el día de su fecha, igual que en /blog
 export const dynamic = 'force-dynamic';
-
-const WEB = 'https://derkyu.com';
 
 const escapar = (s: string) =>
   s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
@@ -14,14 +13,12 @@ const fechaRss = (f: string) => new Date(`${f}T12:00:00+01:00`).toUTCString();
 export function GET(req: Request) {
   const idioma: Idioma = new URL(req.url).searchParams.get('lang') === 'en' ? 'en' : 'es';
   const entradas = publicadas();
-  const desc = idioma === 'es'
-    ? 'Lo que voy aprendiendo con mi servidor de casa, la red, la seguridad y el hardware.'
-    : 'What I learn running my home server, the network, security and hardware.';
+  const desc = TEXTOS[idioma].descripcion;
 
   const items = entradas.map((e) => `
     <item>
       <title>${escapar(e[idioma].titulo)}</title>
-      <link>${WEB}/blog/${e.slug}</link>
+      <link>${WEB}/blog/${e.slug}${idioma === 'en' ? '?lang=en' : ''}</link>
       <guid isPermaLink="true">${WEB}/blog/${e.slug}</guid>
       <pubDate>${fechaRss(e.fecha)}</pubDate>
       <description>${escapar(e[idioma].entradilla)}</description>
