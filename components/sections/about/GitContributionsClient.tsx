@@ -92,10 +92,9 @@ const useResponsiveBlockSize = () => {
   return sizes;
 };
 
-const explicitTheme = {
-  light: ['#161b22', '#0e4429', '#006d32', '#26a641', '#39d353'],
-  dark: ['#161b22', '#0e4429', '#006d32', '#26a641', '#39d353'],
-};
+// De apagado a --fg-primary: blanco en el tema oscuro y negro en el claro
+const ESCALA = [8, 28, 50, 74, 100].map((p) => `color-mix(in srgb, var(--fg-primary) ${p}%, transparent)`);
+const explicitTheme = { light: ESCALA, dark: ESCALA };
 
 export default function GitContributionsClient({ data, totalContributions, githubUsername }: Props) {
   const locale = useLocale();

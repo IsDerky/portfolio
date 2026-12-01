@@ -19,7 +19,7 @@
       { "year": "2021", "event": "Empecé el ciclo de Administración de Sistemas Informáticos en Red (ASIR)." },
       { "year": "2025", "event": "Empecé a trabajar como ingeniero junior y monté mi servidor propio." }
     ],
-    "hobbies": ["Baloncesto", "Coches", "Cocina", "Código", "Streaming", "Juegos", "Series", "Música", "Motos"]
+    "hobbies": { "music": "Música", "series": "Series", "bikes": "Motos", "games": "Juegos", "football": "Fútbol", "cars": "Coches", "dreamCar": "el de mis sueños", "code": "Código" }
   },
   "worksIntro": {
     "title": "Mis Proyectos",
@@ -40,7 +40,10 @@
   "footer": {
     "role": "Ingeniero Junior · DevOps",
     "rights": "Todos los derechos reservados.",
-    "location": "España, Barcelona"
+    "location": "España, Barcelona",
+    "pages": "Páginas",
+    "contact": "Contacto",
+    "top": "Volver arriba"
   },
   "gitContributions": {
     "title": "Gráfico de Contribuciones",
@@ -73,15 +76,15 @@
   "projects": {
     "kyu-terminal": {
       "description": "Terminal para Windows y Linux con Claude Code integrado.",
-      "longDescription": "Núcleo en Rust con Tauri 2, interfaz en React y xterm.js. Espacios con paneles divididos, un bloque por orden, autocompletado propio y Claude como una pestaña más, con permisos que enseñan el diff.",
+      "longDescription": "Terminal propio en Rust y Tauri 2, con paneles divididos, autocompletado, Git y Claude Code integrado, publicado con instaladores para Windows y Linux.",
       "details": [
         {
-          "title": "Claude dentro, no al lado",
-          "text": "Habla con Claude Code por stream-json: permisos con el diff del cambio, varias conversaciones, reanudar y volver a un mensaje. Con un MCP propio, Claude puede leer los terminales y ejecutar órdenes en uno a la vista, siempre con permiso."
+          "title": "Claude Code integrado",
+          "text": "Conversaciones, permisos y cambios en la misma ventana. Claude puede leer los terminales y, solo si lo autorizo, ejecutar órdenes en uno visible."
         },
         {
-          "title": "Pelearse con ConPTY",
-          "text": "Kyu lleva su propio ConPTY porque el de Windows se come las imágenes sixel, y contesta a la pregunta del cursor antes de que arranque la shell para que no se quede parada al nacer."
+          "title": "Un terminal completo",
+          "text": "Cada orden en su bloque, con su resultado y lo que tardó, en PowerShell y bash. Incluye su propio ConPTY para mostrar imágenes en Windows."
         }
       ],
       "sections": [
@@ -230,44 +233,6 @@
         {
           "heading": "Cómo funciona",
           "body": "Canvas propio, sin frameworks en el navegador. Los datos vienen de la API local del bot de operaciones; nginx la publica solo para la LAN y solo acepta GET. Como parte de lo que se pinta lo escriben atacantes, todo se inserta como texto y una CSP impide cargar scripts de fuera."
-        }
-      ]
-    },
-    "bodycamrp": {
-      "description": "Configurador de overlay de bodycam basado en navegador para streamers de FiveM y GTA Roleplay.",
-      "longDescription": "Personaliza tu overlay de bodycam con tu nombre, rango, número de placa, uno de 5 diseños, fuente, logo y posición en pantalla — y lánzalo directamente como fuente de navegador en OBS. Sin instalación ni cuenta requerida.",
-      "sections": [
-        {
-          "heading": "Descripción General",
-          "body": "Una herramienta gratuita de overlay de cámara corporal basada en navegador para streamers de FiveM y GTA Roleplay. Personaliza tu overlay y lánzalo directamente como fuente de navegador en OBS — sin instalación, sin cuenta, sin plugins."
-        },
-        {
-          "heading": "Qué Puedes Personalizar",
-          "body": "El configurador te permite personalizar cada detalle de tu overlay:",
-          "items": [
-            "Datos del agente — nombre, rango y número de placa",
-            "Diseño del overlay — 5 presets: Classic, Minimal, Tactical, Modern y AXON (réplica del AXON Body 2 real)",
-            "Posición en pantalla — cualquier esquina de la pantalla",
-            "Escala — 100%, 125% o 150%",
-            "Logo — ninguno, el logo AXON integrado o una imagen personalizada (p.ej. el emblema de tu departamento)",
-            "Tipografía — 6 fuentes: IBM Plex Mono, Share Tech Mono, Roboto Mono, Orbitron, Rajdhani y Boxed Round"
-          ]
-        },
-        {
-          "heading": "Cómo Funciona",
-          "body": "Configura tu overlay, copia la URL generada y pégala en OBS como Fuente de Navegador. El overlay carga exactamente como lo configuraste cada vez que OBS arranca — fondo transparente, sin necesidad de chroma key."
-        },
-        {
-          "heading": "Dashboard",
-          "body": "Inicia sesión con Discord para acceder a un panel personal donde puedes crear, guardar y compartir presets. Cada overlay tiene su propia URL pública que puedes distribuir a tu comunidad."
-        },
-        {
-          "heading": "Overlays de Departamento Personalizados",
-          "body": "Los servidores pueden solicitar un overlay totalmente personalizado con la identidad de su departamento — colores, logo y estilo único — sin coste alguno."
-        },
-        {
-          "heading": "Stack Tecnológico",
-          "body": "Next.js 16 y React 19 con Prisma y PostgreSQL, login con Discord (NextAuth) y logos en Cloudinary. Optimizado para streams a 1080p y 1440p."
         }
       ]
     }
