@@ -34,6 +34,8 @@ export default function VoxelViewer({ url, label }: { url: string; label: string
     const el = caja.current;
     if (!el) return;
     const quieto = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    // en desarrollo, /?fps=0 quita el límite (a la frecuencia del monitor, como craftz.dog) para comparar
+    const sinLimite = process.env.NODE_ENV === 'development' && new URLSearchParams(location.search).get('fps') === '0';
     const v: AjustesModelo = { ...MODELO };
     const omega = () => ((2 * Math.PI) / 60) * v.giroLento; // rad/s
     // acaba a la velocidad del giro lento, sin tirón al enlazar
@@ -103,7 +105,7 @@ export default function VoxelViewer({ url, label }: { url: string; label: string
       const enEntrada = !quieto && t < v.duracion;
       const fps = enEntrada || arrastrando ? FPS_ENTRADA : FPS_GIRO;
       // margen de 1 ms para no saltarse fotogramas por redondeo del vsync
-      if (ahora - anterior < 1000 / fps - 1 && ahora !== inicioEntrada) return;
+      if (!sinLimite && ahora - anterior < 1000 / fps - 1 && ahora !== inicioEntrada) return;
       const dt = Math.min((ahora - anterior) / 1000, 0.1);
       anterior = ahora;
       if (enEntrada) situar(rad(v.azimut) - anguloEntrada(t));

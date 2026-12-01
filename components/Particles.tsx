@@ -196,7 +196,8 @@ const Particles: React.FC<ParticlesProps> = ({
     let elapsed = 0;
     // Las partículas van muy despacio: con 30 fps basta y la GPU queda libre para lo demás
     // (un vídeo en otra ventana se paraba a cargar con la web abierta).
-    const MIN_MS = 1000 / 30 - 1;
+    // en desarrollo, /?fps=0 quita el límite para comparar
+    const MIN_MS = process.env.NODE_ENV === 'development' && new URLSearchParams(location.search).get('fps') === '0' ? 0 : 1000 / 30 - 1;
 
     const update = (t: number) => {
       animationFrameId = requestAnimationFrame(update);
