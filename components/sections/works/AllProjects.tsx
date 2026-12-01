@@ -140,7 +140,7 @@ const AllProjects = () => {
   const t = useTranslations('works');
   const [selectedCategory, setSelectedCategory] = useState<string>('all');
 
-  // Solo las categorías que tienen algún proyecto (sin Bodycam RP, «web» se queda vacía)
+  // Solo las categorías que tienen algún proyecto
   const categories = ['all', ...['infra', 'security', 'web', 'tools'].filter((c) => projects.some((p) => p.category === c))];
 
   const filteredProjects = useMemo(

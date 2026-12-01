@@ -1,6 +1,6 @@
 # Derkyu - Portfolio
 
-Mi portfolio personal: proyectos, blog y experiencia, hecho con Next.js 16 y un modelo 3D en la portada. En producción en [derkyu.com](https://derkyu.com).
+Mi portfolio personal: proyectos, blog y experiencia, hecho con Next.js 16 y Kyu, una mascota de vóxeles, en la portada. En producción en [derkyu.com](https://derkyu.com).
 
 ## Stack
 
@@ -9,7 +9,7 @@ Mi portfolio personal: proyectos, blog y experiencia, hecho con Next.js 16 y un 
 - **TypeScript**: v5
 - **Estilos**: Tailwind CSS v4 + tw-animate-css, paleta en OKLCH
 - **Animaciones**: Framer Motion 12
-- **3D**: Three.js + React Three Fiber + Drei; partículas con ogl
+- **3D**: Three.js (la mascota de vóxeles) y ogl (partículas)
 - **Componentes UI**: Radix UI + shadcn/ui
 - **Iconos**: Lucide
 - **Idiomas**: next-intl (español e inglés)
@@ -17,7 +17,7 @@ Mi portfolio personal: proyectos, blog y experiencia, hecho con Next.js 16 y un 
 
 ## Funcionalidades
 
-- **Modelo 3D interactivo** en la portada
+- **Kyu**, la mascota de vóxeles: un zorro con su portátil junto al homelab, en `public/models/kyu.glb`. Entra girando, luego gira sola y se puede mover con el ratón
 - **Proyectos** con página propia y modal (rutas interceptadas): al pulsar una tarjeta se abre encima; con la URL directa sale la página completa
 - **Blog** con etiquetas, series, índice lateral y feed RSS en español e inglés
 - **Entradas programadas**: una entrada con fecha futura no existe hasta ese día
@@ -32,7 +32,7 @@ Mi portfolio personal: proyectos, blog y experiencia, hecho con Next.js 16 y un 
 
 | Ruta | Qué hay |
 |---|---|
-| `/` | Hero con el modelo 3D, resumen y contacto |
+| `/` | Hero con Kyu, resumen y contacto |
 | `/about` | Bio, contribuciones de GitHub y experiencia |
 | `/works` | Proyectos destacados y el resto, por categoría |
 | `/works/[slug]` | Página de un proyecto (capturas, diagramas y detalles) |
@@ -65,7 +65,7 @@ portfolio/
 │   ├── blog/               # tarjetas y piezas de prosa (H2, P, Pre, Caja, Tabla…)
 │   ├── providers/          # tema, animaciones y transiciones de página
 │   ├── animations/ layout/ ui/
-│   └── …                   # visor 3D, paleta de comandos, dock, Spotify…
+│   └── …                   # visor de vóxeles, paleta de comandos, dock, Spotify…
 ├── content/blog/           # el texto de cada entrada (es y en), un .tsx por entrada
 ├── lib/
 │   ├── projects.ts         # datos de los proyectos
@@ -74,7 +74,7 @@ portfolio/
 ├── i18n/ y messages/       # configuración y textos de next-intl
 ├── proxy.ts                # ?lang= → idioma de la petición y cookie
 ├── scripts/generar-iconos.mjs
-└── public/                 # modelos 3D, logos y capturas de los proyectos
+└── public/                 # la mascota, logos y capturas de los proyectos
 ```
 
 ## Puesta en marcha

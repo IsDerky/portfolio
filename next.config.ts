@@ -8,7 +8,7 @@ const nextConfig: NextConfig = {
   // Salida autocontenida solo para la imagen Docker; en Vercel no cambia nada
   output: process.env.NEXT_STANDALONE === '1' ? 'standalone' : undefined,
   // Transpila los paquetes de Three.js para evitar problemas de SSR
-  transpilePackages: ['@react-three/fiber', '@react-three/drei', 'three'],
+  transpilePackages: ['three'],
   
   // Configuración de webpack para Three.js
   webpack: (config) => {
@@ -40,7 +40,7 @@ const nextConfig: NextConfig = {
 
   // Configuración experimental para mejorar el rendimiento
   experimental: {
-    optimizePackageImports: ['three', '@react-three/fiber', '@react-three/drei', 'framer-motion', 'lucide-react'],
+    optimizePackageImports: ['three', 'framer-motion', 'lucide-react'],
   },
 
   // Headers para permitir la carga de modelos 3D
