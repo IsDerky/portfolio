@@ -55,31 +55,21 @@ const IconoColor = ({ icono, degradado, enColor }: { icono: PintaIcono; degradad
   return (
     <span className="absolute top-3 right-3 block size-[18px] -rotate-12 transition-transform duration-500 ease-out group-hover:rotate-12 group-hover:scale-110">
       {icono({ className: 'absolute inset-0 text-fg-primary/40 transition-opacity duration-500 group-hover:opacity-0' })}
-      {enColor ? enColor({ className: cn(encendido, 'text-fg-primary/90') }) : icono({ className: encendido, color: `url(#${degradado})` })}
+      {enColor ? enColor({ className: encendido }) :icono({ className: encendido, color: `url(#${degradado})` })}
     </span>
   );
 };
 
-// Balón con los paños rellenos: el pentágono del centro en grana y los cinco de alrededor en blau.
-// Mismos vértices que el soccerBall de @lucide/lab; las costuras van encima en claro.
+// Balón blaugrana solo en el trazo: el pentágono del centro en grana, el contorno y las costuras en blau.
+// Es el soccerBall de @lucide/lab: el segundo trazo es el pentágono.
 const BLAU = '#004D98';
 const GRANA = '#A50044';
-const PENTAGONO: [number, number][] = [[11.9, 6.7], [16.9, 10.4], [15, 16.3], [8.8, 16.3], [6.9, 10.3]];
-const BORDE: [number, number][] = [[11.9, 2], [21.4, 8.8], [17.9, 20], [6, 20], [2.6, 8.7]];
-const p = ([x, y]: [number, number]) => `${x} ${y}`;
-const PANOS = PENTAGONO.map((v, i) => {
-  const j = (i + 1) % 5;
-  return `M${p(v)} L${p(BORDE[i])} A10 10 0 0 1 ${p(BORDE[j])} L${p(PENTAGONO[j])} Z`;
-});
 const BalonBarca = ({ className }: { className: string }) => (
-  <svg viewBox="0 0 24 24" width={18} height={18} className={className} aria-hidden="true">
-    {PANOS.map((d) => <path key={d} d={d} fill={BLAU} />)}
-    <path d={`M${PENTAGONO.map(p).join(' L')} Z`} fill={GRANA} />
-    <g fill="none" stroke="currentColor" strokeWidth={1.5} strokeLinecap="round" strokeLinejoin="round">
-      {soccerBall.map(([tag, attrs]) => tag === 'circle'
-        ? <circle key={attrs.key} cx={attrs.cx} cy={attrs.cy} r={attrs.r} />
-        : <path key={attrs.key} d={attrs.d} />)}
-    </g>
+  <svg viewBox="0 0 24 24" width={18} height={18} className={className} aria-hidden="true"
+    fill="none" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round">
+    {soccerBall.map(([tag, attrs], i) => tag === 'circle'
+      ? <circle key={attrs.key} cx={attrs.cx} cy={attrs.cy} r={attrs.r} stroke={BLAU} />
+      : <path key={attrs.key} d={attrs.d} stroke={i === 1 ? GRANA : BLAU} />)}
   </svg>
 );
 
