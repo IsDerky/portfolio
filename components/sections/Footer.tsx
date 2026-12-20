@@ -44,7 +44,7 @@ const Footer = () => {
           <div>
             <p className={TITULO}>{t('contact')}</p>
             <ul className="space-y-2">
-              <li><a href="mailto:contact@derkyu.lol" className={ENLACE}><Mail size={14} />Email</a></li>
+              <li><a href="mailto:contact@derkyu.com" className={ENLACE}><Mail size={14} />Email</a></li>
               <li><a href="https://github.com/IsDerky" target="_blank" rel="noopener noreferrer" className={ENLACE}><Github size={14} />GitHub</a></li>
               <li><a href="https://www.linkedin.com/in/amiguelpa/" target="_blank" rel="noopener noreferrer" className={ENLACE}><Linkedin size={14} />LinkedIn</a></li>
             </ul>

@@ -82,10 +82,10 @@ export function CommandPalette() {
     {
       id: 'email',
       label: 'Send Email',
-      sublabel: 'contact@derkyu.lol',
+      sublabel: 'contact@derkyu.com',
       icon: <Mail size={15} />,
       action: () => {
-        window.location.href = 'mailto:contact@derkyu.lol';
+        window.location.href = 'mailto:contact@derkyu.com';
         close();
       },
       group: 'Contact',

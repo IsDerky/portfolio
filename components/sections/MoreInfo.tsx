@@ -69,9 +69,9 @@ const MoreInfo = () => {
                 {t('getInTouch')}
               </span>
               <a
-                href="mailto:contact@derkyu.lol"
+                href="mailto:contact@derkyu.com"
                 className="group relative w-full md:w-auto"
-                aria-label="Send email to contact@derkyu.lol"
+                aria-label="Send email to contact@derkyu.com"
               >
                 <div className="flex items-center justify-center gap-2 px-4 py-2 border border-fg-primary/40 rounded-lg bg-transparent min-w-[140px] md:min-w-[180px]">
                   <Mail size={20} className="text-fg-primary/70" />
@@ -79,7 +79,7 @@ const MoreInfo = () => {
                 </div>
                 <div className="hidden md:flex absolute inset-0 items-center justify-center gap-2 px-4 py-2 border border-fg-primary/60 rounded-lg bg-surface-3 opacity-0 group-hover:opacity-100 group-hover:translate-y-[-8px] group-hover:translate-x-[-8px] transition-all duration-300 shadow-lg min-w-[180px]">
                   <Mail size={20} className="text-fg-primary" />
-                  <span className={`${poppins.className} text-sm font-medium text-fg-primary`}>contact@derkyu.lol</span>
+                  <span className={`${poppins.className} text-sm font-medium text-fg-primary`}>contact@derkyu.com</span>
                 </div>
               </a>
             </div>
